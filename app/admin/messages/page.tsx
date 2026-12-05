@@ -1,36 +1,22 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import useSWR from 'swr'
+import { fetchJson } from '@/lib/fetch-json'
 import { Trash2, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Message } from '@/lib/types'
 
 export default function MessagesPage() {
-  const [messages, setMessages] = useState<Message[]>([])
-  const [loading, setLoading] = useState(true)
+  const { data: messages = [], isLoading: loading, error, mutate: refreshMessages } = useSWR<Message[]>(
+    '/api/messages',
+    (url: string) => fetchJson<Message[]>(url)
+  )
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null)
 
   useEffect(() => {
-    void fetchMessages()
-  }, [])
-
-  const fetchMessages = async () => {
-    try {
-      const response = await fetch('/api/messages', {
-        credentials: 'same-origin',
-        cache: 'no-store',
-      })
-      const data = await response.json()
-      if (Array.isArray(data)) {
-        setMessages(data)
-      }
-    } catch (error) {
-      console.error('[v0] Error fetching messages:', error)
-      toast.error('Failed to load messages')
-    } finally {
-      setLoading(false)
-    }
-  }
+    if (error) toast.error('Failed to load messages')
+  }, [error])
 
   const handleMarkAsRead = async (message: Message) => {
     try {
@@ -43,7 +29,7 @@ export default function MessagesPage() {
         body: JSON.stringify({ read: !message.read }),
       })
       if (!response.ok) throw new Error('Unable to update message')
-      fetchMessages()
+      void refreshMessages()
     } catch (error) {
       console.error('[v0] Error:', error)
     }
@@ -60,7 +46,7 @@ export default function MessagesPage() {
 
       if (response.ok) {
         toast.success('Message deleted')
-        fetchMessages()
+        void refreshMessages()
         setSelectedMessage(null)
       }
     } catch (error) {

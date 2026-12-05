@@ -1,12 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
 import sql from '@/lib/db'
-import { generateToken, hashPassword } from '@/lib/auth'
+import { authCookie, generateToken, hashPassword, isValidSetupSecret } from '@/lib/auth'
 
 export async function POST(request: NextRequest) {
   const setupSecret = request.headers.get('x-admin-setup-secret')
-  const configuredSecret = process.env.ADMIN_SECRET
 
-  if (!configuredSecret || !setupSecret || setupSecret !== configuredSecret) {
+  if (!isValidSetupSecret(setupSecret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -59,15 +58,7 @@ export async function POST(request: NextRequest) {
       { status: 201 }
     )
 
-    response.cookies.set({
-      name: 'admin_token',
-      value: token,
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60,
-      path: '/',
-    })
+    response.cookies.set(authCookie(token))
 
     return response
   } catch {

@@ -16,7 +16,7 @@ export async function createUniqueMediaSlug(title: string, excludeId?: string) {
     WHERE slug = ${base} OR slug LIKE ${`${base}-%`}
     ${excludeId ? sql`AND id <> ${excludeId}` : sql``}
   `
-  const used = new Set(existing.map((row: { slug: string }) => row.slug))
+  const used = new Set(existing.map((row) => String(row.slug)))
   if (!used.has(base)) return base
 
   let suffix = 2

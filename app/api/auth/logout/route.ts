@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { clearAuthCookie } from '@/lib/auth'
 
 export async function POST() {
   const response = NextResponse.json(
@@ -6,15 +7,7 @@ export async function POST() {
     { status: 200 }
   )
 
-  // Clear the auth cookie
-  response.cookies.set({
-    name: 'admin_token',
-    value: '',
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: 0, // Immediately expire
-  })
+  response.cookies.set(clearAuthCookie())
 
   return response
 }

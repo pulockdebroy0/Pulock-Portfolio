@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import useSWR from 'swr'
+import { fetchJson } from '@/lib/fetch-json'
 import { Trash2, Edit2, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Publication } from '@/lib/types'
@@ -12,8 +14,10 @@ function formatDateForInput(value?: string | Date | null) {
 }
 
 export default function PublicationsPage() {
-  const [publications, setPublications] = useState<Publication[]>([])
-  const [loading, setLoading] = useState(true)
+  const { data: publications = [], isLoading: loading, error, mutate: refreshPublications } = useSWR<Publication[]>(
+    '/api/publications',
+    (url: string) => fetchJson<Publication[]>(url)
+  )
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
@@ -25,21 +29,8 @@ export default function PublicationsPage() {
   })
 
   useEffect(() => {
-    void fetchPublications()
-  }, [])
-
-  const fetchPublications = async () => {
-    try {
-      const response = await fetch('/api/publications')
-      const data = await response.json()
-      setPublications(data)
-    } catch (error) {
-      console.error('[v0] Error fetching publications:', error)
-      toast.error('Failed to load publications')
-    } finally {
-      setLoading(false)
-    }
-  }
+    if (error) toast.error('Failed to load publications')
+  }, [error])
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -79,7 +70,7 @@ export default function PublicationsPage() {
       if (response.ok) {
         toast.success(editingId ? 'Publication updated' : 'Publication created')
         resetForm()
-        fetchPublications()
+        void refreshPublications()
       } else {
         toast.error('Failed to save publication')
       }
@@ -111,7 +102,7 @@ export default function PublicationsPage() {
 
       if (response.ok) {
         toast.success('Publication deleted')
-        fetchPublications()
+        void refreshPublications()
       } else {
         toast.error('Failed to delete')
       }

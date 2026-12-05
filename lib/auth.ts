@@ -69,6 +69,13 @@ export async function getCurrentUser(request: Request) {
   }
 }
 
+export function isValidSetupSecret(candidate: string | null, configured = process.env.ADMIN_SECRET) {
+  if (!candidate || !configured || configured.length < 32) return false
+  const candidateBytes = Buffer.from(candidate)
+  const configuredBytes = Buffer.from(configured)
+  return candidateBytes.length === configuredBytes.length && crypto.timingSafeEqual(candidateBytes, configuredBytes)
+}
+
 export function authCookie(token: string) {
   return {
     name: 'admin_token', value: token, httpOnly: true, secure: process.env.NODE_ENV === 'production',

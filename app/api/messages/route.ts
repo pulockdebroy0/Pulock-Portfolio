@@ -21,6 +21,16 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const origin = request.headers.get('origin')
+  if (origin && origin !== request.nextUrl.origin) {
+    return NextResponse.json({ error: 'Cross-origin submission is not allowed' }, { status: 403 })
+  }
+
+  const contentLength = Number(request.headers.get('content-length') ?? 0)
+  if (Number.isFinite(contentLength) && contentLength > 16_384) {
+    return NextResponse.json({ error: 'Request body is too large' }, { status: 413 })
+  }
+
   let input: unknown
   try {
     input = await request.json()

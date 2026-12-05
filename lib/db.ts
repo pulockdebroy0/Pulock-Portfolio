@@ -1,18 +1,12 @@
-import { neon } from '@neondatabase/serverless'
+import 'server-only'
+import { neon, type NeonQueryFunction } from '@neondatabase/serverless'
 
-let sql: any = null
+const databaseUrl = process.env.DATABASE_URL
 
-function initializeDB() {
-  if (sql) return sql
-  
-  const dbUrl = process.env.DATABASE_URL
-  if (!dbUrl) {
-    // Return a mock for build time
-    return () => Promise.resolve([])
-  }
-  
-  sql = neon(dbUrl)
-  return sql
-}
+const sql: NeonQueryFunction<false, false> = databaseUrl
+  ? neon(databaseUrl)
+  : (async () => {
+      throw new Error('DATABASE_URL must be configured before database access')
+    }) as unknown as NeonQueryFunction<false, false>
 
-export default initializeDB()
+export default sql

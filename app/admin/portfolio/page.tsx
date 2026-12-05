@@ -1,13 +1,17 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import useSWR from 'swr'
+import { fetchJson } from '@/lib/fetch-json'
 import { Trash2, Edit2, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import type { PortfolioItem } from '@/lib/types'
 
 export default function PortfolioManagementPage() {
-  const [items, setItems] = useState<PortfolioItem[]>([])
-  const [loading, setLoading] = useState(true)
+  const { data: items = [], isLoading: loading, error, mutate: refreshPortfolio } = useSWR<PortfolioItem[]>(
+    '/api/portfolio',
+    (url: string) => fetchJson<PortfolioItem[]>(url)
+  )
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
@@ -18,21 +22,8 @@ export default function PortfolioManagementPage() {
   })
 
   useEffect(() => {
-    void fetchPortfolio()
-  }, [])
-
-  const fetchPortfolio = async () => {
-    try {
-      const response = await fetch('/api/portfolio')
-      const data = await response.json()
-      setItems(data)
-    } catch (error) {
-      console.error('[v0] Error fetching portfolio:', error)
-      toast.error('Failed to load portfolio')
-    } finally {
-      setLoading(false)
-    }
-  }
+    if (error) toast.error('Failed to load portfolio')
+  }, [error])
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -66,7 +57,7 @@ export default function PortfolioManagementPage() {
       if (response.ok) {
         toast.success(editingId ? 'Portfolio updated successfully' : 'Portfolio created successfully')
         resetForm()
-        fetchPortfolio()
+        void refreshPortfolio()
       } else {
         toast.error('Failed to save portfolio item')
       }
@@ -97,7 +88,7 @@ export default function PortfolioManagementPage() {
 
       if (response.ok) {
         toast.success('Portfolio item deleted')
-        fetchPortfolio()
+        void refreshPortfolio()
       } else {
         toast.error('Failed to delete portfolio item')
       }

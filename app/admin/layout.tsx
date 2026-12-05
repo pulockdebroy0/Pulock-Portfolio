@@ -1,9 +1,11 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
+import useSWR from 'swr'
 import { AdminNav } from '@/components/admin-nav'
+import { fetchJson } from '@/lib/fetch-json'
 
 export default function AdminLayout({
   children,
@@ -13,47 +15,15 @@ export default function AdminLayout({
   const pathname = usePathname()
   const router = useRouter()
   const isPublicAdminRoute = pathname === '/admin/login' || pathname === '/admin/init'
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+  const { data: auth, isLoading, error } = useSWR(
+    isPublicAdminRoute ? null : '/api/auth/check',
+    (url) => fetchJson<{ authenticated: boolean }>(url),
+    { shouldRetryOnError: false, revalidateOnFocus: false }
+  )
 
   useEffect(() => {
-    if (isPublicAdminRoute) {
-      setIsAuthenticated(false)
-      setIsLoading(false)
-      return
-    }
-
-    let active = true
-    setIsLoading(true)
-
-    const checkAuth = async () => {
-      try {
-        const response = await fetch('/api/auth/check', {
-          credentials: 'same-origin',
-          cache: 'no-store',
-        })
-        if (!active) return
-        if (response.ok) {
-          setIsAuthenticated(true)
-        } else {
-          setIsAuthenticated(false)
-          router.replace('/admin/login')
-        }
-      } catch {
-        if (active) {
-          setIsAuthenticated(false)
-          router.replace('/admin/login')
-        }
-      } finally {
-        if (active) setIsLoading(false)
-      }
-    }
-
-    void checkAuth()
-    return () => {
-      active = false
-    }
-  }, [isPublicAdminRoute, router])
+    if (!isPublicAdminRoute && error) router.replace('/admin/login')
+  }, [error, isPublicAdminRoute, router])
 
   if (isPublicAdminRoute) {
     return <>{children}</>
@@ -70,7 +40,7 @@ export default function AdminLayout({
     )
   }
 
-  if (!isAuthenticated) {
+  if (!auth?.authenticated) {
     return null
   }
 
