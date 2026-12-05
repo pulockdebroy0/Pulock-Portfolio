@@ -6,7 +6,7 @@ const siteUrl = 'https://pulockdebroy.com'
 export const metadata: Metadata = {
   title: 'Image licensing | Pulock Deb Roy',
   description: 'Image licensing, attribution, and permission information for Pulock Deb Roy media.',
-  alternates: { canonical: `${siteUrl}/license/` },
+  alternates: { canonical: `${siteUrl}/license` },
   robots: { index: true, follow: true },
 }
 
@@ -14,7 +14,7 @@ export default function LicensePage() {
   return (
     <main className="min-h-screen bg-background px-6 py-16 text-foreground md:px-12">
       <article className="mx-auto max-w-3xl">
-        <Link href="/media/" className="text-sm text-primary underline-offset-4 hover:underline">
+        <Link href="/media" className="text-sm text-primary underline-offset-4 hover:underline">
           Back to Media
         </Link>
         <h1 className="mt-8 text-balance text-4xl font-serif font-bold md:text-5xl">Image licensing</h1>

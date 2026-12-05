@@ -15,7 +15,7 @@ const expertise = [
     icon: Code,
     title: 'Full-Stack Development',
     description:
-      'Expert in building production-grade applications with Next.js, React, TypeScript, and PostgreSQL. 5+ years of experience architecting scalable web systems.',
+      'Professional web-development work dates back to 2019, using tools such as Next.js, React, TypeScript, and PostgreSQL.',
   },
   {
     icon: Target,
@@ -27,7 +27,7 @@ const expertise = [
     icon: Award,
     title: 'Digital Architecture',
     description:
-      'Specialized in designing AI automation systems, CRM integrations, and growth infrastructure that deliver measurable results.',
+      'Work includes AI automation systems, CRM integrations, and digital infrastructure shaped around business workflows.',
   },
   {
     icon: Users,
@@ -38,9 +38,8 @@ const expertise = [
 ]
 
 const credentials = [
-  { label: 'Years of Experience', value: '5+' },
-  { label: 'Tech Stack Mastery', value: '12+' },
-  { label: 'Team Members Led', value: '15+' },
+  { label: 'Professional web-development work', value: 'Since 2019' },
+  { label: 'Team members led', value: '15+' },
 ]
 
 export default function AboutSection() {
@@ -59,13 +58,13 @@ export default function AboutSection() {
             Expertise and experience.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Pulock Deb Roy is an entrepreneur and the Co-Founder & Chief Marketing Officer (CMO) of Ravenence Limited, where he leads brand strategy, digital growth, AI-driven marketing, and business development initiatives. With a background in Computer Science & Engineering, he works at the intersection of creative design, technology, artificial intelligence, and business strategy. His expertise spans UI/UX design, AI automation, digital marketing, web technologies, SEO, and digital transformation. He works closely with businesses to build scalable digital systems, strengthen brand positioning, and drive measurable growth through technology, creative strategy, research, and data-driven marketing.
+            Pulock Deb Roy is an entrepreneur and Co-Founder & CMO of Ravenence Limited. With a Computer Science & Engineering background and professional web-development work dating back to 2019, he works across full-stack software, AI automation, product strategy, brand positioning, and digital marketing.
           </p>
         </motion.div>
 
         <motion.div
           {...reveal(0.1)}
-          className="mb-16 grid grid-cols-2 gap-4 sm:grid-cols-4"
+          className="mb-16 grid max-w-2xl grid-cols-1 gap-4 sm:grid-cols-2"
         >
           {credentials.map((cred, idx) => (
             <div key={idx} className="rounded-lg border border-secondary bg-secondary/30 p-4 backdrop-blur-sm">
@@ -106,8 +105,8 @@ export default function AboutSection() {
             <div className="flex gap-3">
               <div className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-primary" />
               <div>
-                <p className="font-medium text-foreground">Proven Track Record</p>
-                <p className="mt-1 text-sm text-muted-foreground">Built and scaled products used by hundreds of users with consistent quality and reliability.</p>
+                <p className="font-medium text-foreground">Business and technology</p>
+                <p className="mt-1 text-sm text-muted-foreground">Work spans software, product decisions, and business strategy.</p>
               </div>
             </div>
             <div className="flex gap-3">

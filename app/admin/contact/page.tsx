@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 
 interface ContactInfo {
@@ -21,7 +20,6 @@ const fields: { label: string; name: keyof ContactInfo; type: string; placeholde
 ]
 
 export default function AdminContactPage() {
-  const router = useRouter()
   const [formData, setFormData] = useState<ContactInfo>({
     email: '',
     whatsapp: '',
@@ -33,13 +31,7 @@ export default function AdminContactPage() {
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    const token = localStorage.getItem('admin_token')
-    if (!token) {
-      router.push('/admin/login')
-      return
-    }
-
-    fetch('/api/contact-info')
+    fetch('/api/contact-info', { credentials: 'same-origin' })
       .then((r) => r.json())
       .then((data) => {
         if (data && !data.error) {
@@ -54,7 +46,7 @@ export default function AdminContactPage() {
       })
       .catch(() => toast.error('Failed to load contact info'))
       .finally(() => setLoading(false))
-  }, [router])
+  }, [])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -63,14 +55,13 @@ export default function AdminContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const token = localStorage.getItem('admin_token')
     setSaving(true)
     try {
       const res = await fetch('/api/contact-info', {
         method: 'PUT',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(formData),
       })

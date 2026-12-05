@@ -1,37 +1,24 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { Trash2, Mail } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Message } from '@/lib/types'
 
 export default function MessagesPage() {
-  const router = useRouter()
   const [messages, setMessages] = useState<Message[]>([])
   const [loading, setLoading] = useState(true)
   const [selectedMessage, setSelectedMessage] = useState<Message | null>(null)
 
   useEffect(() => {
-    const checkAuth = async () => {
-      const token = localStorage.getItem('admin_token')
-      if (!token) {
-        router.push('/admin/login')
-        return
-      }
-      fetchMessages()
-    }
-
-    checkAuth()
-  }, [router])
+    void fetchMessages()
+  }, [])
 
   const fetchMessages = async () => {
     try {
-      const token = localStorage.getItem('admin_token')
       const response = await fetch('/api/messages', {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-        },
+        credentials: 'same-origin',
+        cache: 'no-store',
       })
       const data = await response.json()
       if (Array.isArray(data)) {
@@ -47,15 +34,15 @@ export default function MessagesPage() {
 
   const handleMarkAsRead = async (message: Message) => {
     try {
-      const token = localStorage.getItem('admin_token')
-      await fetch(`/api/messages/${message.id}`, {
+      const response = await fetch(`/api/messages/${message.id}`, {
         method: 'PUT',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify({ read: !message.read }),
       })
+      if (!response.ok) throw new Error('Unable to update message')
       fetchMessages()
     } catch (error) {
       console.error('[v0] Error:', error)
@@ -66,12 +53,9 @@ export default function MessagesPage() {
     if (!confirm('Delete this message?')) return
 
     try {
-      const token = localStorage.getItem('admin_token')
       const response = await fetch(`/api/messages/${id}`, {
         method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-        },
+        credentials: 'same-origin',
       })
 
       if (response.ok) {

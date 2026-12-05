@@ -3,6 +3,7 @@
 import { useState, useEffect, type FormEvent, type ChangeEvent } from 'react';
 import { Mail, Phone, Linkedin, Facebook, Send } from 'lucide-react';
 import { toast } from 'sonner';
+import { track } from '@vercel/analytics';
 import emailjs from '@emailjs/browser';
 
 interface ContactInfo {
@@ -35,10 +36,10 @@ export default function ContactSection() {
   }, []);
 
   const contactLinks = [
-    { icon: Mail, label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}` },
-    { icon: Phone, label: 'WhatsApp', value: contactInfo.whatsapp, href: contactInfo.whatsapp_url },
-    { icon: Linkedin, label: 'LinkedIn', value: contactInfo.linkedin_name, href: contactInfo.linkedin_url },
-    { icon: Facebook, label: 'Facebook', value: 'Pulock Deb Roy', href: 'https://www.facebook.com/pulockdebroy.dip.9' },
+    { icon: Mail, label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}`, event: 'contact_email_click', external: false },
+    { icon: Phone, label: 'WhatsApp', value: contactInfo.whatsapp, href: contactInfo.whatsapp_url, event: 'contact_whatsapp_click', external: true },
+    { icon: Linkedin, label: 'LinkedIn', value: contactInfo.linkedin_name, href: contactInfo.linkedin_url, event: 'contact_linkedin_click', external: true },
+    { icon: Facebook, label: 'Facebook', value: 'Pulock Deb Roy', href: 'https://www.facebook.com/pulockdebroy.dip.9', event: 'contact_facebook_click', external: true },
   ];
 
   function handleInputChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -50,52 +51,55 @@ export default function ContactSection() {
     e.preventDefault();
     setSubmitting(true);
     try {
-      // Save to DB
-      const res = await fetch('/api/messages', {
+      const response = await fetch('/api/messages', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
-      if (!res.ok) throw new Error('Failed to save message');
+      if (!response.ok) throw new Error('Message save failed');
 
-      // Send email via EmailJS
-      // Service IDs are public identifiers. Keep the production service explicit so a
-      // malformed/secret-backed environment value cannot be sent to EmailJS.
-      const serviceId = 'service_xknnyl9';
+      let notificationSent = false;
       const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
       const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
 
-      if (!templateId || !publicKey) {
-        throw new Error('Email delivery is not configured');
+      if (templateId && publicKey) {
+        try {
+          await emailjs.send(
+            'service_xknnyl9',
+            templateId,
+            {
+              title: 'Contact Us',
+              name: formData.name,
+              email: formData.email,
+              message: formData.message,
+              from_name: formData.name,
+              from_email: formData.email,
+              reply_to: formData.email,
+              to_name: 'Pulock',
+              to_email: 'pulockkumardeb02@gmail.com',
+            },
+            publicKey
+          );
+          notificationSent = true;
+        } catch {
+          console.warn('[v0] Contact notification delivery failed; the message is saved.');
+        }
       }
 
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          title: 'Contact Us',
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-          from_name: formData.name,
-          from_email: formData.email,
-          reply_to: formData.email,
-          to_name: 'Pulock',
-          to_email: 'pulockkumardeb02@gmail.com',
-        },
-        publicKey
+      try {
+        track('contact_form_success');
+      } catch {
+        // Analytics must not change the form submission result.
+      }
+      toast.success(
+        notificationSent
+          ? 'Your message has been received.'
+          : 'Message received. Email notification may be delayed.'
       );
-
-      toast.success('Your message has been sent successfully.');
       setFormData({ name: '', email: '', message: '' });
-    } catch (error) {
-      const emailError = error as { status?: number; text?: string; message?: string };
-      console.error('[v0] EmailJS delivery failed', {
-        status: emailError.status,
-        text: emailError.text,
-        message: emailError.message,
-      });
-      toast.error("The message didn't send. Check your connection and try again.");
+    } catch {
+      toast.error('Unable to submit your message. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -114,7 +118,7 @@ export default function ContactSection() {
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
               Got a project, question, or just want to say hello? Let&rsquo;s talk.
-              I typically respond within 24 hours.
+              Based in Sylhet, Bangladesh, I welcome remote enquiries from the UK, Canada, the US, and Australia.
             </p>
 
             <div className="mt-10 space-y-5">
@@ -122,8 +126,9 @@ export default function ContactSection() {
                 <a
                   key={link.label}
                   href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  onClick={() => track(link.event)}
                   className="group flex items-center gap-4"
                 >
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-card text-muted-foreground transition-colors duration-200 group-hover:text-primary">
@@ -154,7 +159,7 @@ export default function ContactSection() {
                 </label>
                 <input
                   type="text" id="name" name="name" value={formData.name}
-                  onChange={handleInputChange} required autoComplete="name"
+                  onChange={handleInputChange} required autoComplete="name" maxLength={100}
                   placeholder="Your name" className={inputClasses}
                 />
               </div>
@@ -165,7 +170,7 @@ export default function ContactSection() {
                 </label>
                 <input
                   type="email" id="email" name="email" value={formData.email}
-                  onChange={handleInputChange} required autoComplete="email"
+                  onChange={handleInputChange} required autoComplete="email" maxLength={254}
                   placeholder="you@example.com" className={inputClasses}
                 />
               </div>
@@ -176,7 +181,7 @@ export default function ContactSection() {
                 </label>
                 <textarea
                   id="message" name="message" value={formData.message}
-                  onChange={handleInputChange} required rows={5}
+                  onChange={handleInputChange} required rows={5} maxLength={5000}
                   placeholder="Tell me about your project…"
                   className={`${inputClasses} resize-none`}
                 />

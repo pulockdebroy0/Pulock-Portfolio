@@ -58,8 +58,8 @@ export default async function MediaDetailPage({ params }: Props) {
     copyrightHolder: { '@id': `${siteUrl}/#person` },
     creditText: 'Pulock Deb Roy',
     copyrightNotice,
-    acquireLicensePage: `${siteUrl}/license/`,
-    license: `${siteUrl}/license/`,
+    acquireLicensePage: `${siteUrl}/license`,
+    license: `${siteUrl}/license`,
     mainEntityOfPage: { '@id': url },
   }
   const pageObject = { '@context': 'https://schema.org', '@graph': [imageObject, { '@type': 'ImageGallery', '@id': `${url}#page`, url, name: media.title, image: { '@id': `${url}#image` }, mainEntity: { '@id': `${url}#image` }, author: { '@id': `${siteUrl}/#person` } }] }

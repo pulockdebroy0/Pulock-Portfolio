@@ -10,8 +10,22 @@ import FAQSection from '@/components/faq-section'
 import ContactSection from '@/components/contact-section'
 import Footer from '@/components/footer'
 import FloatingBackground from '@/components/floating-background'
+import { getPublicPortfolioItems, getPublicPublications } from '@/lib/public-content'
 
-export default function Home() {
+export const dynamic = 'force-dynamic'
+
+export default async function Home() {
+  const [portfolioResult, publicationsResult] = await Promise.allSettled([
+    getPublicPortfolioItems(),
+    getPublicPublications(),
+  ])
+
+  const portfolioUnavailable = portfolioResult.status === 'rejected'
+  const publicationsUnavailable = publicationsResult.status === 'rejected'
+
+  if (portfolioUnavailable) console.warn('[v0] Public portfolio data is unavailable.')
+  if (publicationsUnavailable) console.warn('[v0] Public publication data is unavailable.')
+
   return (
     <main className="min-h-screen bg-background">
       <FloatingBackground />
@@ -20,8 +34,14 @@ export default function Home() {
       <StorySection />
       <AboutSection />
       <ServicesSection />
-      <PortfolioSection />
-      <PublicationsSection />
+      <PortfolioSection
+        items={portfolioUnavailable ? [] : portfolioResult.value}
+        unavailable={portfolioUnavailable}
+      />
+      <PublicationsSection
+        publications={publicationsUnavailable ? [] : publicationsResult.value}
+        unavailable={publicationsUnavailable}
+      />
       <LifeActivitiesSection />
       <FAQSection />
       <ContactSection />

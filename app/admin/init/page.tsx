@@ -1,48 +1,49 @@
 'use client'
 
 import { useState } from 'react'
-import { toast } from 'sonner'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 
 export default function AdminInitPage() {
   const router = useRouter()
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [secret, setSecret] = useState('')
   const [loading, setLoading] = useState(false)
   const [initialized, setInitialized] = useState(false)
 
-  const handleInitialize = async (e: React.FormEvent) => {
-    e.preventDefault()
-    
-    if (!secret.trim()) {
-      toast.error('Please enter the admin secret')
+  const handleInitialize = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!email.trim() || !password || !secret.trim()) {
+      toast.error('Enter an email, password, and setup secret.')
       return
     }
 
     setLoading(true)
     try {
-      const response = await fetch('/api/admin-init', {
+      const response = await fetch('/api/auth/setup', {
         method: 'POST',
+        credentials: 'same-origin',
         headers: {
           'Content-Type': 'application/json',
+          'x-admin-setup-secret': secret,
         },
-        body: JSON.stringify({ secret }),
+        body: JSON.stringify({ email, password }),
       })
-
       const data = await response.json()
 
-      if (response.ok) {
-        setInitialized(true)
-        toast.success('Admin account created successfully!')
-        
-        setTimeout(() => {
-          router.push('/admin/login')
-        }, 2000)
-      } else {
-        toast.error(data.error || 'Initialization failed')
+      if (!response.ok) {
+        toast.error(data.error || 'Admin setup failed.')
+        return
       }
-    } catch (error) {
-      console.error('[v0] Init error:', error)
-      toast.error('Error initializing admin account')
+
+      setInitialized(true)
+      setPassword('')
+      setSecret('')
+      toast.success('Admin account created.')
+      window.setTimeout(() => router.replace('/admin'), 900)
+    } catch {
+      toast.error('Unable to complete setup. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -50,65 +51,81 @@ export default function AdminInitPage() {
 
   if (initialized) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
+      <main className="flex min-h-screen items-center justify-center bg-background px-6">
         <div className="text-center">
-          <div className="mb-4 flex justify-center">
-            <div className="h-16 w-16 rounded-full bg-green-500/20 flex items-center justify-center">
-              <svg className="h-8 w-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-          </div>
-          <h2 className="text-2xl font-bold text-foreground mb-2">Admin Account Created!</h2>
-          <p className="text-foreground/60 mb-4">Redirecting to login...</p>
+          <h1 className="mb-2 text-2xl font-bold text-foreground">Admin account created</h1>
+          <p className="text-foreground/60">Opening the admin dashboard…</p>
         </div>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-background">
+    <main className="flex min-h-screen items-center justify-center bg-background px-6">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-serif font-bold text-foreground mb-2">Admin Setup</h1>
-          <p className="text-foreground/60">Initialize admin account with secret key</p>
+        <div className="mb-8 text-center">
+          <h1 className="mb-2 text-4xl font-serif font-bold text-foreground">Admin Setup</h1>
+          <p className="text-foreground/60">Create the first admin account using the server setup secret.</p>
         </div>
 
-        <form
-          onSubmit={handleInitialize}
-          className="space-y-6 bg-card p-8 rounded-lg shadow-md border border-border"
-        >
+        <form onSubmit={handleInitialize} className="space-y-6 rounded-lg border border-border bg-card p-8 shadow-md">
           <div>
-            <label htmlFor="secret" className="block text-sm font-medium text-foreground mb-2">
-              Admin Secret
-            </label>
+            <label htmlFor="admin-email" className="mb-2 block text-sm font-medium text-foreground">Admin email</label>
             <input
-              id="secret"
-              type="password"
-              value={secret}
-              onChange={(e) => setSecret(e.target.value)}
-              placeholder="Enter admin secret"
-              className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background text-foreground"
+              id="admin-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               disabled={loading}
             />
-            <p className="text-xs text-foreground/60 mt-1">
-              Check your ADMIN_SECRET environment variable
-            </p>
+          </div>
+
+          <div>
+            <label htmlFor="admin-password" className="mb-2 block text-sm font-medium text-foreground">Admin password</label>
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              autoComplete="new-password"
+              minLength={12}
+              maxLength={128}
+              required
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              disabled={loading}
+            />
+          </div>
+
+          <div>
+            <label htmlFor="admin-setup-secret" className="mb-2 block text-sm font-medium text-foreground">Setup secret</label>
+            <input
+              id="admin-setup-secret"
+              name="setupSecret"
+              type="password"
+              autoComplete="off"
+              required
+              value={secret}
+              onChange={(event) => setSecret(event.target.value)}
+              className="w-full rounded-lg border border-border bg-background px-4 py-2 text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+              disabled={loading}
+            />
+            <p className="mt-1 text-xs text-foreground/60">The server checks this against the ADMIN_SECRET environment variable.</p>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full px-4 py-3 bg-primary text-primary-foreground rounded-lg font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {loading ? 'Initializing...' : 'Initialize Admin Account'}
+            {loading ? 'Creating account…' : 'Create admin account'}
           </button>
-
-          <p className="text-xs leading-5 text-foreground/60">
-            Credentials are read securely from server environment variables and are never displayed in the browser.
-          </p>
         </form>
       </div>
-    </div>
+    </main>
   )
 }

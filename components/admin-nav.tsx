@@ -2,7 +2,7 @@
 
 import { useRouter, usePathname } from 'next/navigation'
 import Link from 'next/link'
-import { LogOut, Home, FileText, Mail, Images, Phone } from 'lucide-react'
+import { LogOut, Home, FileText, Mail, Images, Phone, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 
@@ -40,6 +40,7 @@ export function AdminNav() {
     { href: '/admin/publications', label: 'Publications', icon: FileText },
     { href: '/admin/messages', label: 'Messages', icon: Mail },
     { href: '/admin/contact', label: 'Contact Info', icon: Phone },
+    { href: '/admin/security', label: 'Account security', icon: ShieldCheck },
   ]
 
   return (

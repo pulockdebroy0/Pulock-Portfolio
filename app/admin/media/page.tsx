@@ -1,14 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Trash2, Edit2, Plus, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Media } from '@/lib/types'
 
 export default function MediaManagementPage() {
-  const router = useRouter()
   const [items, setItems] = useState<Media[]>([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
@@ -23,17 +21,8 @@ export default function MediaManagementPage() {
   })
 
   useEffect(() => {
-    const checkAuth = async () => {
-      const token = localStorage.getItem('admin_token')
-      if (!token) {
-        router.push('/admin/login')
-        return
-      }
-      fetchMedia()
-    }
-
-    checkAuth()
-  }, [router])
+    void fetchMedia()
+  }, [])
 
   const fetchMedia = async () => {
     try {
@@ -127,8 +116,8 @@ export default function MediaManagementPage() {
   const handleEdit = (item: Media) => {
     setFormData({
       title: item.title,
-      description: item.description,
-      imageUrl: item.imageUrl,
+      description: item.description || '',
+      imageUrl: item.imageUrl || '',
       altText: item.altText || item.title,
       featured: item.featured,
     })
@@ -299,7 +288,7 @@ export default function MediaManagementPage() {
         ) : (
           items.map((item) => (
             <div key={item.id} className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
-              <img src={item.imageUrl} alt={item.title} className="w-full h-48 object-cover" />
+              <img src={item.imageUrl || '/placeholder.svg'} alt={item.title} className="w-full h-48 object-cover" />
               <div className="p-4">
                 <h3 className="text-lg font-bold text-foreground mb-1">{item.title}</h3>
                 <p className="text-sm text-foreground/60 mb-2 line-clamp-2">{item.description}</p>

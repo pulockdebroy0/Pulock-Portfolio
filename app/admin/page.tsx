@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 
 interface DashboardStats {
@@ -12,7 +11,6 @@ interface DashboardStats {
 }
 
 export default function AdminDashboard() {
-  const router = useRouter()
   const [stats, setStats] = useState<DashboardStats>({
     portfolioCount: 0,
     publicationsCount: 0,
@@ -23,12 +21,6 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     const checkAuth = async () => {
-      const token = localStorage.getItem('admin_token')
-      if (!token) {
-        router.push('/admin/login')
-        return
-      }
-
       try {
         // Fetch portfolio count
         const portfolioRes = await fetch('/api/portfolio')
@@ -40,9 +32,8 @@ export default function AdminDashboard() {
         
         // Fetch messages
         const messagesRes = await fetch('/api/messages', {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-          },
+          credentials: 'same-origin',
+          cache: 'no-store',
         })
         const messagesData = await messagesRes.json()
         
@@ -63,7 +54,7 @@ export default function AdminDashboard() {
     }
 
     checkAuth()
-  }, [router])
+  }, [])
 
   if (loading) {
     return (

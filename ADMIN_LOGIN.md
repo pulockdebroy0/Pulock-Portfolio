@@ -1,41 +1,19 @@
-# Admin Panel Login
+# Admin access
 
-## Credentials
+## Sign in
 
-**Email:** `pulockkumardeb02@gmail.com`  
-**Password:** `Pulock2000@`
+Open `https://pulockdebroy.com/admin/login` and use the admin account credentials configured for this deployment. Do not store passwords or secret values in this repository.
 
-## Access Admin Panel
+## First-time setup
 
-1. Go to: `https://pulockdebroy.com/admin/login`
-2. Enter the email and password above
-3. Click **Login**
+Open `https://pulockdebroy.com/admin/init` only when the admin account has not yet been created. Enter the setup secret from the project environment along with the admin email and a unique password of at least 12 characters. The server validates the setup secret and stores a salted scrypt password hash. The setup secret is never embedded in the page source.
 
-## Initialize Admin Account (First Time Only)
+## Change an existing password
 
-If the admin account doesn't exist yet, run the initialization:
+After signing in, open **Account security** in the admin navigation and update the password. A password that appeared in a tracked file or commit history should be treated as exposed and replaced immediately. Removing it from the current files does not erase prior Git history.
 
-```bash
-curl -X POST https://pulockdebroy.com/api/admin-init \
-  -H "Content-Type: application/json" \
-  -d '{"secret": "YOUR_ADMIN_SECRET"}'
-```
+## Admin features
 
-Replace `YOUR_ADMIN_SECRET` with the value of the `ADMIN_SECRET` environment variable.
-
-## Admin Features
-
-- **Dashboard:** View system overview
-- **Media:** Upload and manage photos
-- **Portfolio:** Manage portfolio items
-- **Publications:** Manage publications
-- **Messages:** View contact form submissions
-- **Contact Info:** Update contact information
-- **Logout:** Safely logout from the admin panel
-
-## Security Notes
-
-- The login page no longer allows account creation
-- Only the pre-configured admin account can access the panel
-- Sessions are protected with HTTP-only cookies
-- Passwords are hashed with bcrypt
+- Dashboard, media, portfolio, publications, messages, and contact information
+- Account security and logout
+- Admin API requests use the HTTP-only session cookie; browser JavaScript does not store session tokens

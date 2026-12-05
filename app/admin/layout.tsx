@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { AdminNav } from '@/components/admin-nav'
 
 export default function AdminLayout({
@@ -10,29 +10,54 @@ export default function AdminLayout({
 }: {
   children: ReactNode
 }) {
+  const pathname = usePathname()
   const router = useRouter()
+  const isPublicAdminRoute = pathname === '/admin/login' || pathname === '/admin/init'
   const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
+    if (isPublicAdminRoute) {
+      setIsAuthenticated(false)
+      setIsLoading(false)
+      return
+    }
+
+    let active = true
+    setIsLoading(true)
+
     const checkAuth = async () => {
       try {
-        const response = await fetch('/api/auth/check')
+        const response = await fetch('/api/auth/check', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+        })
+        if (!active) return
         if (response.ok) {
           setIsAuthenticated(true)
         } else {
-          router.push('/admin/login')
+          setIsAuthenticated(false)
+          router.replace('/admin/login')
         }
-      } catch (error) {
-        console.error('[v0] Auth check failed:', error)
-        router.push('/admin/login')
+      } catch {
+        if (active) {
+          setIsAuthenticated(false)
+          router.replace('/admin/login')
+        }
       } finally {
-        setIsLoading(false)
+        if (active) setIsLoading(false)
       }
     }
 
-    checkAuth()
-  }, [router])
+    void checkAuth()
+    return () => {
+      active = false
+    }
+  }, [isPublicAdminRoute, router])
+
+  if (isPublicAdminRoute) {
+    return <>{children}</>
+  }
 
   if (isLoading) {
     return (

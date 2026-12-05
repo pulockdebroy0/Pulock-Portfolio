@@ -1,6 +1,13 @@
 import { Bot, GraduationCap, Rocket, Search } from 'lucide-react'
 
-const activities = [
+const activities: Array<{
+  period: string
+  icon: typeof GraduationCap
+  eyebrow: string
+  title: string
+  organization?: string
+  detail: string
+}> = [
   {
     period: '2022–2026',
     icon: GraduationCap,

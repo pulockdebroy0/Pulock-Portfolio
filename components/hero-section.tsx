@@ -7,10 +7,7 @@ import { ArrowUpRight } from 'lucide-react'
 
 const easeOut = [0.16, 1, 0.3, 1] as const
 
-const metrics = [
-  { value: '5+', label: 'Years experience' },
-  { value: '100%', label: 'Client satisfaction' },
-]
+const metrics = [{ value: 'Since 2019', label: 'Professional web-development work' }]
 
 const reveal = (i: number) => ({
   initial: { opacity: 0, y: 8 },
@@ -46,17 +43,16 @@ export function HeroSection() {
                 {...reveal(1)}
                 className="mt-5 font-display text-[clamp(2.75rem,5vw+1rem,5.25rem)] font-bold leading-[1.04] tracking-[-0.03em] text-foreground"
               >
-                Full-stack builder focused on{' '}
-                <span className="text-primary">real results.</span>
+                Full-stack builder for{' '}
+                <span className="text-primary">digital products.</span>
               </motion.h1>
 
               <motion.p
                 {...reveal(2)}
                 className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground"
               >
-                Technology entrepreneur and digital architect. I build scalable
-                products, AI-powered systems, and growth engines through strategy,
-                design, and code.
+                Entrepreneur and Co-Founder & CMO at Ravenence Limited, focused on
+                full-stack web development, AI automation, and digital strategy.
               </motion.p>
 
               <motion.div {...reveal(3)} className="mt-8 flex flex-wrap items-center gap-5">

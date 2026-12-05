@@ -2,26 +2,24 @@ export interface PortfolioItem {
   id: string
   title: string
   description: string
-  imageUrl: string
-  projectUrl?: string
-  category: string
-  technologies?: string
-  featured: boolean
-  createdAt: Date
-  updatedAt: Date
+  imageUrl?: string | null
+  projectUrl?: string | null
+  technologies?: string | null
+  orderIndex?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export interface Publication {
   id: string
   title: string
   description: string
-  content: string
-  imageUrl?: string
-  link?: string
-  publicationDate?: string
-  publishedAt: Date
-  createdAt: Date
-  updatedAt: Date
+  imageUrl?: string | null
+  publicationUrl?: string | null
+  publicationDate?: Date | string | null
+  orderIndex?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export interface Message {
@@ -36,13 +34,13 @@ export interface Message {
 export interface Media {
   id: string
   title: string
-  description: string
+  description?: string | null
   imageUrl: string
-  altText?: string
+  altText?: string | null
   slug: string
   featured: boolean
-  createdAt: Date
-  updatedAt: Date
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export interface AdminUser {

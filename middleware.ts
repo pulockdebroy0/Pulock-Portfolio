@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
 
-  // Allow access to login page
-  if (pathname === '/admin/login') {
+  // Login and first-run setup are public pages; setup actions still require the server secret.
+  if (pathname === '/admin/login' || pathname === '/admin/init') {
     return NextResponse.next()
   }
 

@@ -3,49 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
-
-const faqs = [
-  {
-    question: 'What services does Pulock Deb Roy offer?',
-    answer:
-      'Pulock offers full-stack web development, AI automation systems, UI/UX design, and digital strategy consulting. He specializes in Next.js and React applications with PostgreSQL backends, custom automation workflows, and scalable digital infrastructure for businesses looking to grow.',
-  },
-  {
-    question: 'What technologies does Pulock use?',
-    answer:
-      'Primary tech stack includes Next.js, React, TypeScript, PostgreSQL, Tailwind CSS, and Node.js for backend services. He also works with AI automation tools, CRM platforms, and modern DevOps practices. All projects are built with scalability, performance, and maintainability in mind.',
-  },
-  {
-    question: 'How much experience does Pulock have?',
-    answer:
-      'Pulock has professional experience in web development and product strategy. He currently serves as Co-Founder & CMO at Ravenence Limited.',
-  },
-  {
-    question: 'What is Ravenence Limited?',
-    answer:
-      'Ravenence rebuilds business websites around the questions customers ask Google and AI, then keeps publishing answers and tracks how often each client is found and named.',
-  },
-  {
-    question: 'Does Pulock work on existing projects or only new builds?',
-    answer:
-      'Pulock works on both new projects and existing codebases. He can help with feature development, performance optimization, technical refactoring, and scaling applications. He has experience with legacy systems and modern frameworks.',
-  },
-  {
-    question: 'What is the typical project timeline?',
-    answer:
-      'Project timelines vary based on scope and complexity. MVP projects typically take 6-12 weeks, while larger applications may take 3-6 months. Pulock works in sprints with clear deliverables and maintains regular communication with clients.',
-  },
-  {
-    question: 'Can Pulock help with AI automation?',
-    answer:
-      'Yes, automation and AI integration is a core service. Pulock specializes in building intelligent workflows, chatbots, lead qualification systems, email automation, and integrating AI services into existing applications to improve efficiency.',
-  },
-  {
-    question: 'How can I contact Pulock?',
-    answer:
-      'You can reach out via email at pulock@ravenence.com, WhatsApp at +88-01739-161076, or connect on LinkedIn at linkedin.com/in/pulock-deb-roy-833584218. Response time is typically within 24 hours.',
-  },
-]
+import { faqs } from '@/lib/faq-data'
 
 const reveal = (delay: number) => ({
   initial: { opacity: 0, y: 20 },

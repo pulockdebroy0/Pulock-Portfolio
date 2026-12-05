@@ -1,13 +1,17 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { Trash2, Edit2, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Publication } from '@/lib/types'
 
+function formatDateForInput(value?: string | Date | null) {
+  if (!value) return ''
+  const date = value instanceof Date ? value : new Date(value)
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10)
+}
+
 export default function PublicationsPage() {
-  const router = useRouter()
   const [publications, setPublications] = useState<Publication[]>([])
   const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
@@ -15,24 +19,14 @@ export default function PublicationsPage() {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
-    content: '',
     imageUrl: '',
-    link: '',
-    publishedAt: new Date().toISOString().split('T')[0],
+    publicationUrl: '',
+    publicationDate: new Date().toISOString().split('T')[0],
   })
 
   useEffect(() => {
-    const checkAuth = async () => {
-      const token = localStorage.getItem('admin_token')
-      if (!token) {
-        router.push('/admin/login')
-        return
-      }
-      fetchPublications()
-    }
-
-    checkAuth()
-  }, [router])
+    void fetchPublications()
+  }, [])
 
   const fetchPublications = async () => {
     try {
@@ -73,9 +67,12 @@ export default function PublicationsPage() {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'same-origin',
         body: JSON.stringify({
           ...formData,
-          publishedAt: new Date(formData.publishedAt).toISOString(),
+          publicationDate: formData.publicationDate
+            ? `${formData.publicationDate}T00:00:00.000Z`
+            : null,
         }),
       })
 
@@ -96,10 +93,9 @@ export default function PublicationsPage() {
     setFormData({
       title: pub.title,
       description: pub.description,
-      content: pub.content,
       imageUrl: pub.imageUrl || '',
-      link: pub.link || '',
-      publishedAt: new Date(pub.publishedAt).toISOString().split('T')[0],
+      publicationUrl: pub.publicationUrl || '',
+      publicationDate: formatDateForInput(pub.publicationDate),
     })
     setEditingId(pub.id)
     setShowForm(true)
@@ -129,10 +125,9 @@ export default function PublicationsPage() {
     setFormData({
       title: '',
       description: '',
-      content: '',
       imageUrl: '',
-      link: '',
-      publishedAt: new Date().toISOString().split('T')[0],
+      publicationUrl: '',
+      publicationDate: new Date().toISOString().split('T')[0],
     })
     setEditingId(null)
     setShowForm(false)
@@ -183,26 +178,18 @@ export default function PublicationsPage() {
               className="w-full px-3 py-2 border border-border rounded-lg"
               required
             />
-            <textarea
-              name="content"
-              value={formData.content}
-              onChange={handleInputChange}
-              placeholder="Content"
-              rows={4}
-              className="w-full px-3 py-2 border border-border rounded-lg resize-none"
-            />
             <input
-              type="text"
-              name="link"
-              value={formData.link}
+              type="url"
+              name="publicationUrl"
+              value={formData.publicationUrl}
               onChange={handleInputChange}
-              placeholder="Link (optional)"
+              placeholder="Publication URL (optional)"
               className="w-full px-3 py-2 border border-border rounded-lg"
             />
             <input
               type="date"
-              name="publishedAt"
-              value={formData.publishedAt}
+              name="publicationDate"
+              value={formData.publicationDate}
               onChange={handleInputChange}
               className="w-full px-3 py-2 border border-border rounded-lg"
             />
