@@ -1,7 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'vic35jfd5ul7kzvq.public.blob.vercel-storage.com',
+        pathname: '/media/**',
+      },
+    ],
   },
   async redirects() {
     return [

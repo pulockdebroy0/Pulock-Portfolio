@@ -2,15 +2,29 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 const siteUrl = 'https://pulockdebroy.com'
+const licenseTitle = 'Image licensing | Pulock Deb Roy'
+const licenseDescription = 'Image licensing, attribution, and permission information for Pulock Deb Roy media.'
 
 export const metadata: Metadata = {
-  title: 'Image licensing | Pulock Deb Roy',
-  description: 'Image licensing, attribution, and permission information for Pulock Deb Roy media.',
+  title: licenseTitle,
+  description: licenseDescription,
   alternates: { canonical: `${siteUrl}/license` },
   robots: { index: true, follow: true },
 }
 
 export default function LicensePage() {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${siteUrl}/license#webpage`,
+    name: licenseTitle,
+    description: licenseDescription,
+    url: `${siteUrl}/license`,
+    inLanguage: 'en-US',
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    author: { '@id': `${siteUrl}/#person` },
+  }
+
   return (
     <main className="min-h-screen bg-background px-6 py-16 text-foreground md:px-12">
       <article className="mx-auto max-w-3xl">
@@ -39,6 +53,10 @@ export default function LicensePage() {
         </section>
         <p className="mt-12 text-sm text-foreground/60">© Pulock Deb Roy. All rights reserved.</p>
       </article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </main>
   )
 }

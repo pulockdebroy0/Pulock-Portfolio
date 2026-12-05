@@ -10,7 +10,49 @@ import FAQSection from '@/components/faq-section'
 import ContactSection from '@/components/contact-section'
 import Footer from '@/components/footer'
 import FloatingBackground from '@/components/floating-background'
+import { faqs } from '@/lib/faq-data'
 import { getPublicPortfolioItems, getPublicPublications } from '@/lib/public-content'
+
+const siteUrl = 'https://pulockdebroy.com'
+const homePageTitle = 'Pulock Deb Roy | Technology Entrepreneur, Co-Founder & CMO'
+const homePageDescription =
+  'Technology entrepreneur Pulock Deb Roy is Co-Founder & CMO at Ravenence Limited in Sylhet, Bangladesh, working across full-stack development, AI automation, and digital strategy.'
+
+const homePageJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${siteUrl}/#webpage`,
+      name: homePageTitle,
+      description: homePageDescription,
+      url: `${siteUrl}/`,
+      author: { '@id': `${siteUrl}/#person` },
+      inLanguage: 'en-US',
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      mainEntity: { '@id': `${siteUrl}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${siteUrl}/#profilepage`,
+      name: 'Pulock Deb Roy',
+      url: `${siteUrl}/`,
+      mainEntity: { '@id': `${siteUrl}/#person` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${siteUrl}/#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+}
 
 export const dynamic = 'force-dynamic'
 
@@ -46,6 +88,10 @@ export default async function Home() {
       <FAQSection />
       <ContactSection />
       <Footer />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageJsonLd) }}
+      />
     </main>
   )
 }

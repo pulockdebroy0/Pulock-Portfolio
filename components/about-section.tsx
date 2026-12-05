@@ -58,7 +58,7 @@ export default function AboutSection() {
             Expertise and experience.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Pulock Deb Roy is an entrepreneur and Co-Founder & CMO of Ravenence Limited. With a Computer Science & Engineering background and professional web-development work dating back to 2019, he works across full-stack software, AI automation, product strategy, brand positioning, and digital marketing.
+            Pulock Deb Roy is a technology entrepreneur and Co-Founder & CMO of Ravenence Limited. With a Computer Science & Engineering background and professional web-development work dating back to 2019, he works across full-stack software, AI automation, product strategy, brand positioning, and digital marketing.
           </p>
         </motion.div>
 

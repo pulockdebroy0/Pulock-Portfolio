@@ -41,15 +41,14 @@ export function StorySection() {
 
               <div className="mt-7 max-w-[60ch] space-y-5">
                 <p className="text-base leading-relaxed text-muted-foreground">
-                  I&rsquo;m Pulock Deb Roy. For over five years, I&rsquo;ve worked on everything
-                  from full-stack Next.js applications to AI automation systems. What matters most is
-                  shipping solutions that actually work &mdash; clean code, intentional design, real impact.
+                  I&rsquo;m Pulock Deb Roy. My professional web-development work dates back to 2019,
+                  across full-stack Next.js applications and AI automation systems. I focus on
+                  shipping practical software with clean code and intentional design.
                 </p>
 
                 <p className="text-base leading-relaxed text-muted-foreground">
-                  As Co-Founder and CMO of Ravenence Limited, I lead digital strategy and product
-                  development. We help businesses scale with custom web applications, intelligent
-                  automation, and systems that actually drive results.
+                  As Co-Founder and CMO of Ravenence Limited, I lead brand strategy, digital growth,
+                  and business development. My work spans websites, full-stack software, and AI automation.
                 </p>
               </div>
 

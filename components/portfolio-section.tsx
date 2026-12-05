@@ -69,6 +69,7 @@ export function PortfolioSection({ items, unavailable = false }: PortfolioSectio
                         src={item.imageUrl || '/placeholder.svg'}
                         alt={item.title}
                         fill
+                        unoptimized
                         loading="lazy"
                         sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]"

@@ -5,7 +5,7 @@ import type { Media } from '@/lib/types'
 
 const siteUrl = 'https://pulockdebroy.com'
 const mediaDescription =
-  'Browse public media and profile images from Pulock Deb Roy, entrepreneur and Co-Founder & CMO of Ravenence Limited.'
+  'Browse public media and profile images from Pulock Deb Roy, technology entrepreneur and Co-Founder & CMO of Ravenence Limited.'
 
 export const dynamic = 'force-dynamic'
 

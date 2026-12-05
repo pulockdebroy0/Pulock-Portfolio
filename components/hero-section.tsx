@@ -36,7 +36,7 @@ export function HeroSection() {
                 {...reveal(0)}
                 className="font-mono text-xs uppercase tracking-[0.18em] text-primary"
               >
-                Entrepreneur · Co-Founder & CMO
+                Technology Entrepreneur · Co-Founder & CMO
               </motion.p>
 
               <motion.h1
@@ -51,8 +51,8 @@ export function HeroSection() {
                 {...reveal(2)}
                 className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground"
               >
-                Entrepreneur and Co-Founder & CMO at Ravenence Limited, focused on
-                full-stack web development, AI automation, and digital strategy.
+                Technology entrepreneur and Co-Founder & CMO at Ravenence Limited,
+                working across full-stack development, AI automation, and digital strategy.
               </motion.p>
 
               <motion.div {...reveal(3)} className="mt-8 flex flex-wrap items-center gap-5">

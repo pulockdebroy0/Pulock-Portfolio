@@ -3,14 +3,13 @@ import { Geist, Geist_Mono, Bricolage_Grotesque } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Toaster } from '@/components/ui/sonner'
-import { faqs } from '@/lib/faq-data'
 import './globals.css'
 
 const siteUrl = 'https://pulockdebroy.com'
-const metadataTitle = 'Pulock Deb Roy | Entrepreneur, Co-Founder & CMO'
+const metadataTitle = 'Pulock Deb Roy | Technology Entrepreneur, Co-Founder & CMO'
 const metadataDescription =
-  'Pulock Deb Roy is an entrepreneur and Co-Founder & CMO at Ravenence Limited in Sylhet, Bangladesh, focused on web development, AI automation, and digital strategy.'
-const ravenenceOrganizationId = 'https://ravenence.com/#organization'
+  'Technology entrepreneur Pulock Deb Roy is Co-Founder & CMO at Ravenence Limited in Sylhet, Bangladesh, working across full-stack development, AI automation, and digital strategy.'
+const ravenenceOrganizationId = 'https://www.ravenence.com/#organization'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap' })
@@ -46,7 +45,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: `${siteUrl}/Pulock.jpeg`,
-        alt: 'Pulock Deb Roy, entrepreneur and Co-Founder & CMO at Ravenence Limited',
+        alt: 'Pulock Deb Roy, technology entrepreneur and Co-Founder & CMO at Ravenence Limited',
         type: 'image/jpeg',
       },
     ],
@@ -114,10 +113,11 @@ export default function RootLayout({
         alternateName: ['Pulock Deb Roy', 'Pulock', 'Pulock Deb', 'Pulock Kumar Deb Roy'],
         jobTitle: 'Co-Founder & Chief Marketing Officer (CMO)',
         hasOccupation: [
-          { '@type': 'Occupation', name: 'Entrepreneur' },
+          { '@type': 'Occupation', name: 'Technology Entrepreneur' },
           { '@type': 'Occupation', name: 'Co-Founder' },
-          { '@type': 'Occupation', name: 'Founder' },
-          { '@type': 'Occupation', name: 'Researcher' },
+          { '@type': 'Occupation', name: 'Chief Marketing Officer' },
+          { '@type': 'Occupation', name: 'AI Automation Strategist' },
+          { '@type': 'Occupation', name: 'Digital Growth Researcher' },
         ],
         url: `${siteUrl}/`,
         mainEntityOfPage: {
@@ -207,9 +207,9 @@ export default function RootLayout({
       },
       {
         '@type': 'Organization',
-        '@id': 'https://ravenence.com/#organization',
+        '@id': 'https://www.ravenence.com/#organization',
         name: 'Ravenence Limited',
-        url: 'https://ravenence.com',
+        url: 'https://www.ravenence.com/',
         logo: 'https://www.ravenence.com/icon-512.png',
         description:
           'Ravenence rebuilds business websites around the questions customers ask Google and AI, then keeps publishing answers and tracks how often each client is found and named.',
@@ -237,45 +237,6 @@ export default function RootLayout({
         mainEntity: {
           '@id': `${siteUrl}/#person`,
         },
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${siteUrl}/`,
-        name: metadataTitle,
-        description: metadataDescription,
-        url: `${siteUrl}/`,
-        author: {
-          '@id': `${siteUrl}/#person`,
-        },
-        inLanguage: 'en-US',
-        isPartOf: {
-          '@id': `${siteUrl}/#website`,
-        },
-        mainEntity: {
-          '@id': `${siteUrl}/#person`,
-        },
-      },
-      {
-        '@type': 'ProfilePage',
-        '@id': `${siteUrl}/#profilepage`,
-        name: 'Pulock Deb Roy',
-        url: `${siteUrl}/`,
-        mainEntity: {
-          '@type': 'Person',
-          '@id': `${siteUrl}/#person`,
-        },
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${siteUrl}/#faq`,
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
       },
     ],
   }

@@ -2,7 +2,7 @@
 
 ## Site-stated profile
 
-Pulock Deb Roy (also known as Pulock Kumar Deb Roy) is an entrepreneur and the Co-Founder & Chief Marketing Officer of Ravenence Limited. He is based in Sylhet, Bangladesh. His professional web-development work dates back to 2019, and his profile states that he has led 15+ team members.
+Pulock Deb Roy (also known as Pulock Kumar Deb Roy) is a technology entrepreneur and the Co-Founder & Chief Marketing Officer of Ravenence Limited. He is based in Sylhet, Bangladesh. His professional web-development work dates back to 2019, and his profile states that he has led 15+ team members.
 
 ## Professional focus
 
