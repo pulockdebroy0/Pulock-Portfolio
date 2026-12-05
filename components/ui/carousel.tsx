@@ -95,12 +95,19 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    onSelect(api)
-    api.on('reInit', onSelect)
-    api.on('select', onSelect)
+    let active = true
+    const updateScrollState = () => {
+      if (active) onSelect(api)
+    }
+
+    api.on('reInit', updateScrollState)
+    api.on('select', updateScrollState)
+    queueMicrotask(updateScrollState)
 
     return () => {
-      api?.off('select', onSelect)
+      active = false
+      api.off('reInit', updateScrollState)
+      api.off('select', updateScrollState)
     }
   }, [api, onSelect])
 

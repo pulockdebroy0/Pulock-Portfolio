@@ -1,23 +1,31 @@
 import type { MetadataRoute } from 'next'
 
+const privatePaths = ['/admin', '/admin/*', '/api', '/api/*']
+const searchAndUserInitiatedBots = [
+  'Googlebot',
+  'Bingbot',
+  'OAI-SearchBot',
+  'PerplexityBot',
+  'Claude-SearchBot',
+  'ChatGPT-User',
+  'Perplexity-User',
+  'Claude-User',
+]
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/admin/*', '/api', '/api/*'],
+        disallow: privatePaths,
       },
       {
-        userAgent: 'Googlebot',
+        userAgent: searchAndUserInitiatedBots,
         allow: '/',
-      },
-      {
-        userAgent: 'Bingbot',
-        allow: '/',
+        disallow: privatePaths,
       },
     ],
     sitemap: 'https://pulockdebroy.com/sitemap.xml',
-    host: 'https://pulockdebroy.com',
   }
 }

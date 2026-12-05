@@ -9,15 +9,39 @@ export async function PUT(
 ) {
   if (!await getCurrentUser(request)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
-    const data = await request.json()
-    const { title, description, imageUrl, altText, featured } = data
-    const { id } = await params
+    let input: unknown
+    try {
+      input = await request.json()
+    } catch {
+      return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
+    }
+    if (!input || typeof input !== 'object') {
+      return NextResponse.json({ error: 'Invalid request body' }, { status: 400 })
+    }
 
-    if (!title || !imageUrl) {
+    const body = input as { title?: unknown; description?: unknown; imageUrl?: unknown; altText?: unknown; featured?: unknown }
+    const title = typeof body.title === 'string' ? body.title.trim() : ''
+    const description = typeof body.description === 'string' ? body.description.trim() : ''
+    const imageUrl = typeof body.imageUrl === 'string' ? body.imageUrl.trim() : ''
+    const altText = typeof body.altText === 'string' ? body.altText.trim() : title
+    const featured = body.featured === undefined ? false : body.featured
+    const { id } = await params
+    let parsedImageUrl: URL | null = null
+    try {
+      parsedImageUrl = new URL(imageUrl)
+    } catch {
+      parsedImageUrl = null
+    }
+
+    if (!title || title.length > 255 || !imageUrl || imageUrl.length > 2048 || parsedImageUrl?.protocol !== 'https:' || parsedImageUrl.username || parsedImageUrl.password) {
       return NextResponse.json(
         { error: 'Title and image URL are required' },
         { status: 400 }
       )
+    }
+
+    if (description.length > 5000 || altText.length > 255 || typeof featured !== 'boolean') {
+      return NextResponse.json({ error: 'Media fields exceed allowed limits or have invalid types' }, { status: 400 })
     }
 
     const slug = await createUniqueMediaSlug(title, id)

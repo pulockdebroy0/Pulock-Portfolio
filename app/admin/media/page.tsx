@@ -1,19 +1,22 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import Image from 'next/image'
+import { useEffect, useRef, useState } from 'react'
+import useSWR from 'swr'
+import { fetchJson } from '@/lib/fetch-json'
 import { Trash2, Edit2, Plus, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import type { Media } from '@/lib/types'
 
 export default function MediaManagementPage() {
-  const router = useRouter()
-  const [items, setItems] = useState<Media[]>([])
-  const [loading, setLoading] = useState(true)
+  const { data: items = [], isLoading: loading, error, mutate: refreshMedia } = useSWR<Media[]>(
+    '/api/media',
+    (url: string) => fetchJson<Media[]>(url)
+  )
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [uploading, setUploading] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
   const [formData, setFormData] = useState({
     title: '',
     description: '',
@@ -23,30 +26,8 @@ export default function MediaManagementPage() {
   })
 
   useEffect(() => {
-    const checkAuth = async () => {
-      const token = localStorage.getItem('admin_token')
-      if (!token) {
-        router.push('/admin/login')
-        return
-      }
-      fetchMedia()
-    }
-
-    checkAuth()
-  }, [router])
-
-  const fetchMedia = async () => {
-    try {
-      const response = await fetch('/api/media')
-      const data = await response.json()
-      setItems(data)
-    } catch (error) {
-      console.error('[v0] Error fetching media:', error)
-      toast.error('Failed to load media')
-    } finally {
-      setLoading(false)
-    }
-  }
+    if (error) toast.error('Failed to load media')
+  }, [error])
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -62,6 +43,11 @@ export default function MediaManagementPage() {
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
+    if (file.size <= 0 || file.size > 4 * 1024 * 1024) {
+      toast.error('Choose an image smaller than 4 MB')
+      e.target.value = ''
+      return
+    }
 
     setUploading(true)
     try {
@@ -114,7 +100,7 @@ export default function MediaManagementPage() {
       if (response.ok) {
         toast.success(editingId ? 'Media updated successfully' : 'Media created successfully')
         resetForm()
-        fetchMedia()
+        void refreshMedia()
       } else {
         toast.error('Failed to save media')
       }
@@ -127,8 +113,8 @@ export default function MediaManagementPage() {
   const handleEdit = (item: Media) => {
     setFormData({
       title: item.title,
-      description: item.description,
-      imageUrl: item.imageUrl,
+      description: item.description || '',
+      imageUrl: item.imageUrl || '',
       altText: item.altText || item.title,
       featured: item.featured,
     })
@@ -146,7 +132,7 @@ export default function MediaManagementPage() {
 
       if (response.ok) {
         toast.success('Media deleted')
-        fetchMedia()
+        void refreshMedia()
       } else {
         toast.error('Failed to delete media')
       }
@@ -225,15 +211,20 @@ export default function MediaManagementPage() {
               <label className="block text-sm font-medium text-foreground mb-2">Image *</label>
               <div className="flex gap-2">
                 <input
+                  ref={fileInputRef}
+                  id="media-image-upload"
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
                   onChange={handleFileUpload}
                   disabled={uploading}
-                  className="flex-1"
+                  className="sr-only"
                 />
+                <p className="flex-1 self-center text-sm text-foreground/70">JPEG, PNG, WebP or GIF. Maximum 4 MB.</p>
                 <button
                   type="button"
+                  onClick={() => fileInputRef.current?.click()}
                   disabled={uploading}
+                  aria-label="Choose an image to upload"
                   className="px-4 py-2 bg-secondary text-foreground rounded-lg hover:bg-secondary/80 transition-colors flex items-center gap-2 disabled:opacity-50"
                 >
                   <Upload className="w-4 h-4" />
@@ -241,8 +232,14 @@ export default function MediaManagementPage() {
                 </button>
               </div>
               {formData.imageUrl && (
-                <div className="mt-2">
-                  <img src={formData.imageUrl} alt="Preview" className="w-32 h-32 object-cover rounded-lg" />
+                <div className="relative mt-2 size-32 overflow-hidden rounded-lg">
+                  <Image
+                    src={formData.imageUrl}
+                    alt="Image preview"
+                    fill
+                    sizes="128px"
+                    className="object-cover"
+                  />
                 </div>
               )}
             </div>
@@ -299,11 +296,18 @@ export default function MediaManagementPage() {
         ) : (
           items.map((item) => (
             <div key={item.id} className="bg-card rounded-lg shadow-sm border border-border overflow-hidden">
-              <img src={item.imageUrl} alt={item.title} className="w-full h-48 object-cover" />
+              <div className="relative h-48 w-full">
+                <Image
+                  src={item.imageUrl || '/placeholder.svg'}
+                  alt={item.altText || item.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
               <div className="p-4">
                 <h3 className="text-lg font-bold text-foreground mb-1">{item.title}</h3>
                 <p className="text-sm text-foreground/60 mb-2 line-clamp-2">{item.description}</p>
-                {item.slug && <Link href={`/media/${item.slug}`} target="_blank" className="mb-2 block truncate text-xs text-primary underline-offset-4 hover:underline">/media/{item.slug}</Link>}
                 {item.featured && <span className="inline-block px-2 py-1 bg-accent/20 text-accent text-xs rounded mb-2">Featured</span>}
                 <div className="flex gap-2">
                   <button

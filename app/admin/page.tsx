@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import { toast } from 'sonner'
 
 interface DashboardStats {
@@ -11,8 +10,28 @@ interface DashboardStats {
   unreadMessages: number
 }
 
+type MessageSummary = { read: boolean }
+
+function isMessageSummary(value: unknown): value is MessageSummary {
+  return Boolean(
+    value &&
+    typeof value === 'object' &&
+    'read' in value &&
+    typeof value.read === 'boolean'
+  )
+}
+
+function StatCard({ label, value, subtext }: { label: string; value: number; subtext?: string }) {
+  return (
+    <div className="bg-card p-6 rounded-lg shadow-sm border border-border">
+      <p className="text-foreground/60 text-sm font-medium">{label}</p>
+      <p className="text-4xl font-bold text-foreground mt-2">{value}</p>
+      {subtext && <p className="text-sm text-foreground/60 mt-1">{subtext}</p>}
+    </div>
+  )
+}
+
 export default function AdminDashboard() {
-  const router = useRouter()
   const [stats, setStats] = useState<DashboardStats>({
     portfolioCount: 0,
     publicationsCount: 0,
@@ -23,37 +42,41 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     const checkAuth = async () => {
-      const token = localStorage.getItem('admin_token')
-      if (!token) {
-        router.push('/admin/login')
-        return
-      }
-
       try {
         // Fetch portfolio count
-        const portfolioRes = await fetch('/api/portfolio')
-        const portfolioData = await portfolioRes.json()
-        
-        // Fetch publications count
-        const pubRes = await fetch('/api/publications')
-        const pubData = await pubRes.json()
-        
-        // Fetch messages
-        const messagesRes = await fetch('/api/messages', {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-          },
-        })
-        const messagesData = await messagesRes.json()
-        
-        if (Array.isArray(portfolioData) && Array.isArray(pubData) && Array.isArray(messagesData)) {
-          setStats({
-            portfolioCount: portfolioData.length,
-            publicationsCount: pubData.length,
-            messagesCount: messagesData.length,
-            unreadMessages: messagesData.filter((m: any) => !m.read).length,
-          })
+        const [portfolioRes, pubRes, messagesRes] = await Promise.all([
+          fetch('/api/portfolio'),
+          fetch('/api/publications'),
+          fetch('/api/messages', {
+            credentials: 'same-origin',
+            cache: 'no-store',
+          }),
+        ])
+        if (!portfolioRes.ok || !pubRes.ok || !messagesRes.ok) {
+          throw new Error('Unable to load dashboard data')
         }
+
+        const [portfolioData, pubData, messagesData]: [unknown, unknown, unknown] = await Promise.all([
+          portfolioRes.json(),
+          pubRes.json(),
+          messagesRes.json(),
+        ])
+
+        if (
+          !Array.isArray(portfolioData) ||
+          !Array.isArray(pubData) ||
+          !Array.isArray(messagesData) ||
+          !messagesData.every(isMessageSummary)
+        ) {
+          throw new Error('Dashboard response data is invalid')
+        }
+
+        setStats({
+          portfolioCount: portfolioData.length,
+          publicationsCount: pubData.length,
+          messagesCount: messagesData.length,
+          unreadMessages: messagesData.filter(isMessageSummary).filter((message) => !message.read).length,
+        })
       } catch (error) {
         console.error('[v0] Error fetching stats:', error)
         toast.error('Failed to load dashboard')
@@ -63,7 +86,7 @@ export default function AdminDashboard() {
     }
 
     checkAuth()
-  }, [router])
+  }, [])
 
   if (loading) {
     return (
@@ -75,14 +98,6 @@ export default function AdminDashboard() {
       </div>
     )
   }
-
-  const StatCard = ({ label, value, subtext }: { label: string; value: number; subtext?: string }) => (
-    <div className="bg-card p-6 rounded-lg shadow-sm border border-border">
-      <p className="text-foreground/60 text-sm font-medium">{label}</p>
-      <p className="text-4xl font-bold text-foreground mt-2">{value}</p>
-      {subtext && <p className="text-sm text-foreground/60 mt-1">{subtext}</p>}
-    </div>
-  )
 
   return (
     <div className="p-8">

@@ -1,15 +1,17 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import useSWR from 'swr'
+import { fetchJson } from '@/lib/fetch-json'
 import { Trash2, Edit2, Plus } from 'lucide-react'
 import { toast } from 'sonner'
 import type { PortfolioItem } from '@/lib/types'
 
 export default function PortfolioManagementPage() {
-  const router = useRouter()
-  const [items, setItems] = useState<PortfolioItem[]>([])
-  const [loading, setLoading] = useState(true)
+  const { data: items = [], isLoading: loading, error, mutate: refreshPortfolio } = useSWR<PortfolioItem[]>(
+    '/api/portfolio',
+    (url: string) => fetchJson<PortfolioItem[]>(url)
+  )
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
@@ -17,50 +19,25 @@ export default function PortfolioManagementPage() {
     description: '',
     imageUrl: '',
     projectUrl: '',
-    category: '',
-    featured: false,
   })
 
   useEffect(() => {
-    const checkAuth = async () => {
-      const token = localStorage.getItem('admin_token')
-      if (!token) {
-        router.push('/admin/login')
-        return
-      }
-      fetchPortfolio()
-    }
-
-    checkAuth()
-  }, [router])
-
-  const fetchPortfolio = async () => {
-    try {
-      const response = await fetch('/api/portfolio')
-      const data = await response.json()
-      setItems(data)
-    } catch (error) {
-      console.error('[v0] Error fetching portfolio:', error)
-      toast.error('Failed to load portfolio')
-    } finally {
-      setLoading(false)
-    }
-  }
+    if (error) toast.error('Failed to load portfolio')
+  }, [error])
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
-    const { name, value, type } = e.target
-    const target = e.target as HTMLInputElement
+    const { name, value } = e.target
     setFormData((prev) => ({
       ...prev,
-      [name]: type === 'checkbox' ? target.checked : value,
+      [name]: value,
     }))
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!formData.title || !formData.description || !formData.category) {
+    if (!formData.title || !formData.description) {
       toast.error('Please fill in all required fields')
       return
     }
@@ -80,7 +57,7 @@ export default function PortfolioManagementPage() {
       if (response.ok) {
         toast.success(editingId ? 'Portfolio updated successfully' : 'Portfolio created successfully')
         resetForm()
-        fetchPortfolio()
+        void refreshPortfolio()
       } else {
         toast.error('Failed to save portfolio item')
       }
@@ -96,8 +73,6 @@ export default function PortfolioManagementPage() {
       description: item.description,
       imageUrl: item.imageUrl || '',
       projectUrl: item.projectUrl || '',
-      category: item.category,
-      featured: item.featured,
     })
     setEditingId(item.id)
     setShowForm(true)
@@ -113,7 +88,7 @@ export default function PortfolioManagementPage() {
 
       if (response.ok) {
         toast.success('Portfolio item deleted')
-        fetchPortfolio()
+        void refreshPortfolio()
       } else {
         toast.error('Failed to delete portfolio item')
       }
@@ -129,8 +104,6 @@ export default function PortfolioManagementPage() {
       description: '',
       imageUrl: '',
       projectUrl: '',
-      category: '',
-      featured: false,
     })
     setEditingId(null)
     setShowForm(false)
@@ -179,17 +152,6 @@ export default function PortfolioManagementPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">Category *</label>
-                <input
-                  type="text"
-                  name="category"
-                  value={formData.category}
-                  onChange={handleInputChange}
-                  className="w-full px-3 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-                  required
-                />
-              </div>
-              <div>
                 <label className="block text-sm font-medium text-foreground mb-2">Image URL</label>
                 <input
                   type="text"
@@ -221,19 +183,6 @@ export default function PortfolioManagementPage() {
                 required
               />
             </div>
-            <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                id="featured"
-                name="featured"
-                checked={formData.featured}
-                onChange={handleInputChange}
-                className="w-4 h-4"
-              />
-              <label htmlFor="featured" className="text-sm font-medium text-foreground">
-                Featured
-              </label>
-            </div>
             <div className="flex gap-2">
               <button
                 type="submit"
@@ -261,9 +210,7 @@ export default function PortfolioManagementPage() {
             <div key={item.id} className="bg-card p-6 rounded-lg shadow-sm border border-border flex justify-between items-start">
               <div>
                 <h3 className="text-xl font-bold text-foreground mb-1">{item.title}</h3>
-                <p className="text-sm text-foreground/60 mb-2">{item.category}</p>
                 <p className="text-foreground/70 text-sm mb-2">{item.description}</p>
-                {item.featured && <span className="inline-block px-2 py-1 bg-accent/20 text-accent text-xs rounded">Featured</span>}
               </div>
               <div className="flex gap-2">
                 <button

@@ -2,36 +2,21 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Pulock Deb Roy - Co-Founder & CMO',
+    name: 'Pulock Deb Roy | Technology Entrepreneur, Co-Founder & CMO',
     short_name: 'Pulock Deb Roy',
-    description: 'Web developer and digital architect. Co-Founder & CMO at Ravenence Limited.',
-    start_url: 'https://pulockdebroy.com',
+    description: 'Technology entrepreneur and Co-Founder & CMO at Ravenence Limited, based in Sylhet, Bangladesh.',
+    start_url: '/',
     display: 'standalone',
-    background_color: '#0d0907',
-    theme_color: '#d4a574',
-    scope: 'https://pulockdebroy.com',
+    background_color: '#0b0b0c',
+    theme_color: '#0b0b0c',
+    scope: '/',
     icons: [
       {
         src: '/Pulock.jpeg',
-        sizes: '192x192',
         type: 'image/jpeg',
-        purpose: 'any maskable',
-      },
-      {
-        src: '/Pulock.jpeg',
-        sizes: '512x512',
-        type: 'image/jpeg',
-        purpose: 'any maskable',
+        purpose: 'any',
       },
     ],
     categories: ['business', 'productivity'],
-    screenshots: [
-      {
-        src: '/Pulock.jpeg',
-        type: 'image/jpeg',
-        sizes: '540x720',
-        form_factor: 'narrow',
-      },
-    ],
   }
 }
