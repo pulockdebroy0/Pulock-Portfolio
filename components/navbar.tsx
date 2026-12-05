@@ -52,7 +52,7 @@ export function Navbar() {
       >
         <div className="navbar-glow flex items-center gap-6 rounded-full border border-border bg-background/80 px-5 py-2.5 backdrop-blur-xl">
           <Link
-            href="#"
+            href="/"
             className="whitespace-nowrap font-display text-base font-bold tracking-tight text-foreground transition-colors duration-200 hover:text-primary"
           >
             Pulock
