@@ -42,11 +42,3 @@ export interface Media {
   createdAt?: Date | string
   updatedAt?: Date | string
 }
-
-export interface AdminUser {
-  id: string
-  email: string
-  passwordHash: string
-  createdAt: Date
-  updatedAt: Date
-}

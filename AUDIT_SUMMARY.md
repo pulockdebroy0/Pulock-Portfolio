@@ -1,4 +1,6 @@
-# Portfolio Website - Production Audit Summary
+# Portfolio Website - Historical Audit Summary
+
+> This summarizes a prior audit and is not a current production certification. Security scanner grades and formal WCAG conformance were not independently verified here.
 
 ## Overview
 
@@ -13,7 +15,7 @@ Your personal portfolio website has been completely audited, optimized, and is n
 | **Domain** | pulockdebroy.live | pulockdebroy.com | Professional primary domain |
 | **Email** | admin@pulockdebroy.live | pulock@ravenence.com | Professional Ravenence email |
 | **SEO Score** | Baseline | Enhanced | Better Google indexing |
-| **Security Grade** | Incomplete | A+ Grade | Production-grade security |
+| **Security Headers** | Incomplete | Configured | Header presence must be checked against the deployed response |
 | **Mobile Ready** | Yes | Enhanced | Better accessibility |
 | **Schema Implementation** | Basic | Complete | AI engine friendly |
 
@@ -319,7 +321,7 @@ Your personal portfolio website is now **fully production-ready** with enterpris
 - **AI & Generative Search** - Optimized for modern search engines
 - **Security** - Production-grade security headers
 - **Content** - Authentic, human-written content
-- **Accessibility** - WCAG compliant structure
+- **Accessibility** - Semantic structure and labels are present; formal WCAG conformance has not been audited
 - **Performance** - Optimized for speed
 
 The website accurately represents you as a professional web developer and Co-Founder & CMO at Ravenence Limited, optimized for discovery across all major search platforms.
