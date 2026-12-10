@@ -15,7 +15,7 @@ const expertise = [
     icon: Code,
     title: 'Full-Stack Development',
     description:
-      'Professional web-development work dates back to 2019, using tools such as Next.js, React, TypeScript, and PostgreSQL.',
+      'Building full-stack applications with tools such as Next.js, React, TypeScript, and PostgreSQL.',
   },
   {
     icon: Target,
@@ -38,7 +38,7 @@ const expertise = [
 ]
 
 const credentials = [
-  { label: 'Professional web-development work', value: 'Since 2019' },
+  { label: 'Co-Founder & Chief Marketing Officer', value: 'September 2025 – Present' },
   { label: 'Team members led', value: '15+' },
 ]
 
@@ -58,7 +58,7 @@ export default function AboutSection() {
             Expertise and experience.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Pulock Deb Roy is a technology entrepreneur and Co-Founder & CMO of Ravenence Limited. With a Computer Science & Engineering background and professional web-development work dating back to 2019, he works across full-stack software, AI automation, product strategy, brand positioning, and digital marketing.
+            Pulock Deb Roy is a technology entrepreneur and Co-Founder & Chief Marketing Officer of Ravenence Limited. With a Computer Science & Engineering background, he works across full-stack software, AI automation, product strategy, brand positioning, and digital marketing.
           </p>
         </motion.div>
 

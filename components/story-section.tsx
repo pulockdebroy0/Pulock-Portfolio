@@ -17,7 +17,7 @@ const techStack = [
 ]
 
 const roles = [
-  { icon: Globe, title: 'Co-Founder & CMO', detail: 'Ravenence Limited' },
+  { icon: Globe, title: 'Co-Founder & Chief Marketing Officer', detail: 'Ravenence Limited · September 2025 – Present' },
   { icon: Code, title: 'Developer', detail: 'Full-stack & UI/UX' },
 ]
 
@@ -41,8 +41,8 @@ export function StorySection() {
 
               <div className="mt-7 max-w-[60ch] space-y-5">
                 <p className="text-base leading-relaxed text-muted-foreground">
-                  I&rsquo;m Pulock Deb Roy. My professional web-development work dates back to 2019,
-                  across full-stack Next.js applications and AI automation systems. I focus on
+                  I&rsquo;m Pulock Deb Roy. I work across full-stack Next.js applications and AI automation
+                  systems. I focus on
                   shipping practical software with clean code and intentional design.
                 </p>
 

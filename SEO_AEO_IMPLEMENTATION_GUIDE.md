@@ -14,7 +14,7 @@ The deployment error shown in the supplied Vercel screenshot belongs to a separa
 ## A. Baseline findings and claim audit
 
 - The production domain was serving an older build than the working branch. The screenshot's failing project did not own the custom domain.
-- The prior live copy included `100% Client satisfaction` and `12+ Tech Stack Mastery`; neither was supported by verified evidence, so both were removed. The old `5+ years` phrasing was replaced by the more precise “professional web-development work dates back to 2019” / “Since 2019.”
+- The prior live copy included `100% Client satisfaction` and `12+ Tech Stack Mastery`; neither was supported by verified evidence, so both were removed. The previous web-development tenure statement has since been removed from the live profile.
 - `15+ Team members led` remains because it was already an explicit leadership claim in the supplied portfolio content. It is not presented as a project count. Please verify that the number is still accurate before relying on it in sales materials; it was not independently audited outside the existing profile.
 - The final public homepage contains no `20+ Projects delivered`, `50+ Projects Completed`, `100% Client satisfaction`, `12+ Tech Stack Mastery`, government-registration claim, or old logo URL. The `5+` substring check only matched the end of `15+`; no standalone `5+ years` claim remains.
 - At audit time, the production portfolio and publication APIs returned zero records. No case studies, client outcomes, publications, or project counts were invented. The media API returned three records; all three image URLs returned HTTP 200.

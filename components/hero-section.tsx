@@ -7,8 +7,6 @@ import { ArrowUpRight } from 'lucide-react'
 
 const easeOut = [0.16, 1, 0.3, 1] as const
 
-const metrics = [{ value: 'Since 2019', label: 'Professional web-development work' }]
-
 const reveal = (i: number) => ({
   initial: { opacity: 0, y: 8 },
   animate: { opacity: 1, y: 0 },
@@ -71,18 +69,6 @@ export function HeroSection() {
                 </Link>
               </motion.div>
 
-              <motion.dl {...reveal(4)} className="mt-14 flex flex-wrap gap-x-12 gap-y-6">
-                {metrics.map((metric) => (
-                  <div key={metric.label}>
-                    <dd className="font-display text-3xl font-bold tracking-tight text-foreground tabular-nums">
-                      {metric.value}
-                    </dd>
-                    <dt className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                      {metric.label}
-                    </dt>
-                  </div>
-                ))}
-              </motion.dl>
             </div>
 
             {/* Right — portrait with pulsing glow, rings + floating badge */}

@@ -1,6 +1,8 @@
 /* TEAM */
 Name: Pulock Deb Roy
 Title: Co-Founder & Chief Marketing Officer
+Company: Ravenence Limited
+Tenure: September 2025 - Present
 Role: Full-Stack Web Developer & Digital Architect
 Email: pulock@ravenence.com
 Location: Sylhet, Bangladesh

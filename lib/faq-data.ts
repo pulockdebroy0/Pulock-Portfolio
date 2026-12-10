@@ -10,9 +10,9 @@ export const faqs = [
       'Tools used across his work include Next.js, React, TypeScript, PostgreSQL, Tailwind CSS, Node.js, and AI automation platforms. The specific stack depends on the project requirements.',
   },
   {
-    question: 'How much experience does Pulock have?',
+    question: 'What is Pulock’s role at Ravenence Limited?',
     answer:
-      'Pulock’s professional web-development work dates back to 2019. He is the Co-Founder and Chief Marketing Officer of Ravenence Limited.',
+      'Pulock is the Co-Founder and Chief Marketing Officer of Ravenence Limited, a role he has held since September 2025.',
   },
   {
     question: 'What is Ravenence Limited?',
