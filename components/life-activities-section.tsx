@@ -17,10 +17,10 @@ const activities: Array<{
     detail: 'B.Sc. in Computer Science and Engineering',
   },
   {
-    period: 'July 2025–Present',
+    period: 'September 2025–Present',
     icon: Rocket,
     eyebrow: 'Ravenence Limited',
-    title: 'Chief Marketing Officer',
+    title: 'Co-Founder & Chief Marketing Officer',
     detail: 'Leading brand strategy, digital growth, AI-driven marketing, and business development.',
   },
   {
