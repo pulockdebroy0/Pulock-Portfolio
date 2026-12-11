@@ -243,14 +243,12 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="bg-background">
-      <head>
+      <body className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} font-sans antialiased grain`}>
+        {children}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} font-sans antialiased grain`}>
-        {children}
         <Toaster position="bottom-right" />
         <Analytics />
         <SpeedInsights />
