@@ -1,4 +1,6 @@
-# Quick Reference - What Changed
+# Quick Reference - Historical Audit Notes
+
+> This summarizes a previous audit, not current production verification. Use `DEPLOYMENT_GUIDE.md` for deployment guidance and validate status against the current repository.
 
 ## In 60 Seconds
 
@@ -58,13 +60,11 @@ Your portfolio has been optimized for production with these key changes:
 
 ## Deployment (3 Steps)
 
-1. **Push to main branch**
-   ```bash
-   git push origin main
-   ```
+1. **Open a pull request from a feature branch**
+   - Do not push directly to the default branch.
 
-2. **Vercel deploys automatically**
-   - Monitor at vercel.com/dashboard
+2. **Merge after review**
+   - Vercel deploys automatically; monitor the deployment in the Vercel dashboard.
 
 3. **Submit sitemap to Google Search Console**
    - URL: `https://pulockdebroy.com/sitemap.xml`

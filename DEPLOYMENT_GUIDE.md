@@ -25,17 +25,13 @@
 
 ## Deployment Steps
 
-### 1. Push Code to Main Branch
-```bash
-git add .
-git commit -m "Production audit and optimization: domain migration, SEO enhancement, content rewrite"
-git push origin main
-```
+### 1. Review and Merge Changes
+- Keep changes on a feature branch and open a pull request.
+- Do not push directly to the default branch; merge through the repository review workflow.
 
 ### 2. Deploy to Vercel
-- Vercel will automatically deploy when code is pushed to main
-- Monitor deployment in Vercel dashboard
-- Check build logs for any errors
+- Vercel deploys automatically after the reviewed changes are merged.
+- Monitor the deployment in the Vercel dashboard and check its build logs.
 
 ### 3. Verify Deployment
 ```bash
@@ -67,7 +63,7 @@ curl https://pulockdebroy.com/robots.txt
 - Visit [Security Headers](https://securityheaders.com)
 - Enter `https://pulockdebroy.com`
 - Check all security headers are present
-- Target: A+ grade
+- Treat scanner grades as tool-specific; verify the configured response headers directly.
 
 ## Post-Deployment Verification
 

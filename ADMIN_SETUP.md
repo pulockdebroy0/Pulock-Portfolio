@@ -6,7 +6,7 @@
 
 2. **First Time Setup** (if no admin exists):
    - You will see a "Create your admin account" form
-   - Enter your email and password (minimum 8 characters)
+   - Enter your email and a password between 12 and 128 characters
    - Click "Create Account"
 
 3. **Login**: 
@@ -57,25 +57,13 @@ After setup, use these credentials to access the admin panel:
 
 ## Database Setup
 
-The media table is automatically created. If needed, run:
-
-```sql
-CREATE TABLE IF NOT EXISTS media (
-  id SERIAL PRIMARY KEY,
-  title VARCHAR(255) NOT NULL,
-  description TEXT,
-  image_url TEXT NOT NULL,
-  featured BOOLEAN DEFAULT false,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
-```
+The media table is not created automatically. Before using media management on a new database, run `scripts/01-create-tables.sql` and then `migrations/add-media-table.sql` in the Neon SQL editor. The media migration also adds the `alt_text` and `slug` columns required by the current API and backfills existing rows.
 
 ## Security Notes
 
 - Admin tokens are stored in secure HTTP-only cookies
 - All admin operations require authentication
-- Tokens expire after 7 days of inactivity
+- Tokens expire 7 days after sign-in; they are not extended by activity
 - Logout clears your session immediately
 
 ## Troubleshooting
@@ -90,8 +78,8 @@ CREATE TABLE IF NOT EXISTS media (
 - Verify you're using the correct email address
 
 **Media Upload Issues?**
-- Ensure the image file is in a supported format (JPEG, PNG, WebP)
-- Check file size is reasonable (under 10MB recommended)
+- Ensure the image file is JPEG, PNG, WebP, or GIF
+- Keep image files at or below 4 MB
 - Verify your database connection is working
 
 ## Public Media Page

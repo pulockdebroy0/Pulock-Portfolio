@@ -1,6 +1,6 @@
 import sql from '@/lib/db'
 
-export function slugify(value: string) {
+function slugify(value: string) {
   return value
     .normalize('NFKD')
     .toLowerCase()
