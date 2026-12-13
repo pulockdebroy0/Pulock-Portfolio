@@ -112,7 +112,7 @@ export function HeroSection() {
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
                     <figcaption className="absolute bottom-4 left-4 rounded-full bg-background/80 px-3.5 py-1.5 text-[11px] uppercase tracking-[0.14em] text-foreground backdrop-blur-sm">
-                      Pulock Deb Roy · Sylhet
+                      Pulock Deb Roy
                     </figcaption>
                   </div>
                 </figure>

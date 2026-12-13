@@ -37,11 +37,11 @@ export const faqs = [
   {
     question: 'Can Pulock work with clients in other countries?',
     answer:
-      'Pulock is based in Sylhet, Bangladesh. Businesses in the UK, Canada, the United States, and Australia can contact him to discuss remote project enquiries. No local office in those markets is represented here.',
+      'Businesses in the UK, Canada, the United States, and Australia can contact him to discuss remote project enquiries. No local office in those markets is represented here.',
   },
   {
     question: 'How can I contact Pulock?',
     answer:
-      'You can contact Pulock by email at pulock@ravenence.com, on WhatsApp at +88-01739-161076, or through LinkedIn at linkedin.com/in/pulock-deb-roy-833584218. He is based in Sylhet, Bangladesh and welcomes international project enquiries.',
+      'You can contact Pulock by email at pulock@ravenence.com, on WhatsApp at +88-01739-161076, or through LinkedIn at linkedin.com/in/pulock-deb-roy-833584218. He welcomes international project enquiries.',
   },
 ] as const
