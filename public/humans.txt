@@ -5,7 +5,6 @@ Company: Ravenence Limited
 Tenure: September 2025 - Present
 Role: Full-Stack Web Developer & Digital Architect
 Email: pulock@ravenence.com
-Location: Sylhet, Bangladesh
 Website: https://pulockdebroy.com
 LinkedIn: https://www.linkedin.com/in/pulock-deb-roy-833584218
 Facebook: https://www.facebook.com/pulockdebroy.dip.9

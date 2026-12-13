@@ -8,7 +8,7 @@ import './globals.css'
 const siteUrl = 'https://pulockdebroy.com'
 const metadataTitle = 'Pulock Deb Roy | Technology Entrepreneur, Co-Founder & CMO'
 const metadataDescription =
-  'Technology entrepreneur Pulock Deb Roy is Co-Founder & CMO at Ravenence Limited in Sylhet, Bangladesh, working across full-stack development, AI automation, and digital strategy.'
+  'Technology entrepreneur Pulock Deb Roy is Co-Founder & CMO at Ravenence Limited, working across full-stack development, AI automation, and digital strategy.'
 const ravenenceOrganizationId = 'https://www.ravenence.com/#organization'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
@@ -136,10 +136,6 @@ export default function RootLayout({
           '@type': 'Country',
           name: 'Bangladesh',
         },
-        homeLocation: {
-          '@type': 'Place',
-          name: 'Sylhet, Bangladesh',
-        },
         sameAs: [
           'https://www.linkedin.com/in/pulock-deb-roy-833584218/',
           'https://www.facebook.com/pulockdebroy.dip.9/',
@@ -217,11 +213,6 @@ export default function RootLayout({
         },
         employee: {
           '@id': `${siteUrl}/#person`,
-        },
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Sylhet',
-          addressCountry: 'BD',
         },
       },
       {

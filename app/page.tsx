@@ -16,7 +16,7 @@ import { getPublicPortfolioItems, getPublicPublications } from '@/lib/public-con
 const siteUrl = 'https://pulockdebroy.com'
 const homePageTitle = 'Pulock Deb Roy | Technology Entrepreneur, Co-Founder & CMO'
 const homePageDescription =
-  'Technology entrepreneur Pulock Deb Roy is Co-Founder & CMO at Ravenence Limited in Sylhet, Bangladesh, working across full-stack development, AI automation, and digital strategy.'
+  'Technology entrepreneur Pulock Deb Roy is Co-Founder & CMO at Ravenence Limited, working across full-stack development, AI automation, and digital strategy.'
 
 const homePageJsonLd = {
   '@context': 'https://schema.org',

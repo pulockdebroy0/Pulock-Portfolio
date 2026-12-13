@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, MotionConfig } from 'framer-motion'
-import { Cpu, Terminal, Palette, Smartphone, Box } from 'lucide-react'
+import { Cpu, Terminal, Palette, Smartphone } from 'lucide-react'
 
 const easeOut = [0.16, 1, 0.3, 1] as const
 
@@ -36,12 +36,6 @@ const services = [
     title: 'UI/UX Design',
     description:
       'Interface design that drives conversion. From wireframes to design systems, focused on user needs and business outcomes.',
-  },
-  {
-    icon: Box,
-    title: '3D & Motion',
-    description:
-      'Interactive 3D experiences and motion graphics. Using Three.js and Framer Motion to add depth and polish to digital products.',
   },
 ]
 
@@ -100,7 +94,7 @@ export function ServicesSection() {
               </ul>
             </motion.article>
 
-            {/* Four compact cards — fill cols 2 & 3 across 2 rows */}
+            {/* Three compact cards — the final card spans the remaining row */}
             {services.map((service, i) => (
               <motion.article
                 key={service.title}
@@ -108,7 +102,7 @@ export function ServicesSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, ease: easeOut, delay: 0.1 + i * 0.07 }}
-                className={`rounded-(--radius-card) bg-card p-7 ${cardLift}`}
+                className={`rounded-(--radius-card) bg-card p-7 ${cardLift} ${i === services.length - 1 ? 'lg:col-span-2' : ''}`}
               >
                 <div className="flex items-center gap-3">
                   <service.icon size={19} className="shrink-0 text-primary" />

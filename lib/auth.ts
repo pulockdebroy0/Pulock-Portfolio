@@ -77,9 +77,16 @@ export function isValidSetupSecret(candidate: string | null, configured = proces
 }
 
 export function authCookie(token: string) {
+  const isDevelopment = process.env.NODE_ENV === 'development'
+
   return {
-    name: 'admin_token', value: token, httpOnly: true, secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax' as const, maxAge: 7 * 24 * 60 * 60, path: '/',
+    name: 'admin_token',
+    value: token,
+    httpOnly: true,
+    secure: isDevelopment || process.env.NODE_ENV === 'production',
+    sameSite: isDevelopment ? ('none' as const) : ('lax' as const),
+    maxAge: 7 * 24 * 60 * 60,
+    path: '/',
   }
 }
 

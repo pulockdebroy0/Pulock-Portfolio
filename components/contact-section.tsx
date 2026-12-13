@@ -118,7 +118,7 @@ export default function ContactSection() {
             </h2>
             <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground">
               Got a project, question, or just want to say hello? Let&rsquo;s talk.
-              Based in Sylhet, Bangladesh, I welcome remote enquiries from the UK, Canada, the US, and Australia.
+              I welcome remote enquiries from the UK, Canada, the US, and Australia.
             </p>
 
             <div className="mt-10 space-y-5">
