@@ -61,6 +61,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
+        url: '/profile-apple-icon.png',
+        type: 'image/png',
+        sizes: '180x180',
+      },
+      {
         url: '/profile-icon-light.png',
         type: 'image/png',
         sizes: '32x32',

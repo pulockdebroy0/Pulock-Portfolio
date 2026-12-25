@@ -12,6 +12,11 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/favicon.ico',
+        destination: 'https://pulockdebroy.com/profile-apple-icon.png',
+        permanent: true,
+      },
+      {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.pulockdebroy.com' }],
         destination: 'https://pulockdebroy.com/:path*',
@@ -36,6 +41,10 @@ const nextConfig = {
       {
         source: '/admin/:path*',
         headers: [{ key: 'X-Frame-Options', value: 'DENY' }],
+      },
+      {
+        source: '/sitemap.xml',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, follow' }],
       },
     ]
   },
