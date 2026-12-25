@@ -42,6 +42,6 @@ export const faqs = [
   {
     question: 'How can I contact Pulock?',
     answer:
-      'You can contact Pulock by email at pulock@ravenence.com, on WhatsApp at +88-01739-161076, or through LinkedIn at linkedin.com/in/pulock-deb-roy-833584218. He welcomes international project enquiries.',
+      'You can contact Pulock by email at pulock@ravenence.com or through LinkedIn at linkedin.com/in/pulock-deb-roy-833584218. He welcomes international project enquiries.',
   },
 ] as const

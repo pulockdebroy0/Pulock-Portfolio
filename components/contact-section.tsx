@@ -1,15 +1,13 @@
 'use client';
 
 import { useState, useEffect, type FormEvent, type ChangeEvent } from 'react';
-import { Mail, Phone, Linkedin, Facebook, Send } from 'lucide-react';
+import { Mail, Linkedin, Facebook, Send } from 'lucide-react';
 import { toast } from 'sonner';
 import { track } from '@vercel/analytics';
 import emailjs from '@emailjs/browser';
 
 interface ContactInfo {
   email: string;
-  whatsapp: string;
-  whatsapp_url: string;
   linkedin_name: string;
   linkedin_url: string;
 }
@@ -20,8 +18,6 @@ const inputClasses =
 export default function ContactSection() {
   const [contactInfo, setContactInfo] = useState<ContactInfo>({
     email: 'pulock@ravenence.com',
-    whatsapp: '+8801739161076',
-    whatsapp_url: 'https://wa.me/8801739161076',
     linkedin_name: 'Pulock Deb Roy',
     linkedin_url: 'https://www.linkedin.com/in/pulock-deb-roy-833584218',
   });
@@ -37,7 +33,6 @@ export default function ContactSection() {
 
   const contactLinks = [
     { icon: Mail, label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}`, event: 'contact_email_click', external: false },
-    { icon: Phone, label: 'WhatsApp', value: contactInfo.whatsapp, href: contactInfo.whatsapp_url, event: 'contact_whatsapp_click', external: true },
     { icon: Linkedin, label: 'LinkedIn', value: contactInfo.linkedin_name, href: contactInfo.linkedin_url, event: 'contact_linkedin_click', external: true },
     { icon: Facebook, label: 'Facebook', value: 'Pulock Deb Roy', href: 'https://www.facebook.com/pulockdebroy.dip.9', event: 'contact_facebook_click', external: true },
   ];

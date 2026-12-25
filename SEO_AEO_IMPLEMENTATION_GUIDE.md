@@ -63,7 +63,7 @@ The Ravenence organization description is identical in its `Organization` schema
 - Renamed the Next.js middleware entry point to `proxy.ts` for Next.js 16 compatibility.
 - Production responses include `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security: max-age=63072000`, `X-Frame-Options: DENY`, and `Permissions-Policy: geolocation=(), microphone=(), camera=()`.
 - No Content-Security-Policy header is currently configured; the other baseline headers above are present.
-- Vercel Analytics and Speed Insights are rendered by the root layout. Contact actions track `contact_email_click`, `contact_whatsapp_click`, `contact_linkedin_click`, and `contact_facebook_click`; successful form submission tracks `contact_form_success`.
+- Vercel Analytics and Speed Insights are rendered by the root layout. Contact actions track `contact_email_click`, `contact_linkedin_click`, and `contact_facebook_click`; successful form submission tracks `contact_form_success`.
 - Google Search Console and Bing Webmaster Tools properties are not connected or verified by this deployment. No GA4 property was configured.
 
 ## C. Production and build verification

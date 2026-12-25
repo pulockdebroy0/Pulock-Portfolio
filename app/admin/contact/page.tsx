@@ -5,16 +5,12 @@ import { toast } from 'sonner'
 
 interface ContactInfo {
   email: string
-  whatsapp: string
-  whatsapp_url: string
   linkedin_name: string
   linkedin_url: string
 }
 
 const fields: { label: string; name: keyof ContactInfo; type: string; placeholder: string }[] = [
   { label: 'Email Address', name: 'email', type: 'email', placeholder: 'admin@example.com' },
-  { label: 'WhatsApp Display Number', name: 'whatsapp', type: 'text', placeholder: '+8801739161076' },
-  { label: 'WhatsApp Link URL', name: 'whatsapp_url', type: 'url', placeholder: 'https://wa.me/8801739161076' },
   { label: 'LinkedIn Display Name', name: 'linkedin_name', type: 'text', placeholder: 'Pulock Deb Roy' },
   { label: 'LinkedIn Profile URL', name: 'linkedin_url', type: 'url', placeholder: 'https://linkedin.com/in/username' },
 ]
@@ -22,8 +18,6 @@ const fields: { label: string; name: keyof ContactInfo; type: string; placeholde
 export default function AdminContactPage() {
   const [formData, setFormData] = useState<ContactInfo>({
     email: '',
-    whatsapp: '',
-    whatsapp_url: '',
     linkedin_name: '',
     linkedin_url: '',
   })
@@ -37,8 +31,6 @@ export default function AdminContactPage() {
         if (data && !data.error) {
           setFormData({
             email: data.email ?? '',
-            whatsapp: data.whatsapp ?? '',
-            whatsapp_url: data.whatsapp_url ?? '',
             linkedin_name: data.linkedin_name ?? '',
             linkedin_url: data.linkedin_url ?? '',
           })
