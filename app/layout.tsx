@@ -133,7 +133,6 @@ export default function RootLayout({
           url: `${siteUrl}/Pulock.jpeg`,
         },
         email: 'pulock@ravenence.com',
-        telephone: '+88-01739-161076',
         givenName: 'Pulock',
         familyName: 'Deb Roy',
         description: metadataDescription,
@@ -202,8 +201,7 @@ export default function RootLayout({
           '@type': 'ContactPoint',
           contactType: 'Professional',
           email: 'pulock@ravenence.com',
-          telephone: '+88-01739-161076',
-        },
+          },
       },
       {
         '@type': 'Organization',
