@@ -236,7 +236,10 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="bg-background">
-      <body className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} font-sans antialiased grain`}>
+      <body
+        className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} font-sans antialiased grain`}
+        suppressHydrationWarning
+      >
         {children}
         <script
           type="application/ld+json"
